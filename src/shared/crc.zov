@@ -1,6 +1,7 @@
 use std::env as args;
 use std::io;
 use std::vec;
+use help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -31,13 +32,7 @@ export fn crc32b_byte(crc: u32, byte: u8) u32 = {
 };
 
 fn print_help(program: str) void = {
-    io::println("Usage: " + program + " [OPTION]... [FILE]...");
-    io::println("Print CRC checksum and byte counts of each FILE.");
-    io::println("With no FILE, or when FILE is -, read standard input.");
-    io::println("  -r, --algorithm=bsd   use BSD sum algorithm");
-    io::println("  -s, --algorithm=sysv  use System V sum algorithm");
-    io::println("      --help            display this help and exit");
-    io::println("      --version         output version information and exit");
+    gnu_help::emit(program);
 };
 
 export fn run_cksum(program: str, start: usize, argc: usize) i32 = {

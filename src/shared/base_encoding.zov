@@ -1,6 +1,7 @@
 use std::env as args;
 use std::io;
 use std::vec;
+use help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -35,13 +36,7 @@ fn parse_wrap(v: str, wrap: &mut i32) bool = {
 };
 
 fn print_help(program: str) void = {
-    io::println("Usage: " + program + " [OPTION]... [FILE]");
-    io::println("Base-encode or decode FILE, or standard input, to standard output.");
-    io::println("  -d, --decode          decode data");
-    io::println("  -i, --ignore-garbage  when decoding, ignore non-alphabet characters");
-    io::println("  -w, --wrap=COLS       wrap encoded lines after COLS character (default 76)");
-    io::println("      --help            display this help and exit");
-    io::println("      --version         output version information and exit");
+    gnu_help::emit(program);
 };
 
 fn emit_out(ch: u8, wrap: i32, col: &mut i32) void = {

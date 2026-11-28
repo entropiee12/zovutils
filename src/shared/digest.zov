@@ -1,5 +1,6 @@
 use std::env as args;
 use std::vec;
+use help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -1262,13 +1263,7 @@ export fn run_hash(
             return 0i32;
         };
         if (options_allowed && a == "--help") {
-            if (alg == 0i32 || alg == 1i32 || alg == 2i32 || alg == 3i32) {
-                c::printf("Usage: %s [OPTION]... [FILE]...\nPrint or check %s checksums.\nWith no FILE, or when FILE is -, read standard input.\n  -b, --binary       read in binary mode\n  -t, --text         read in text mode (default)\n      --help         display this help and exit\n      --version      output version information and exit\n",
-                          program.data as *i8, program.data as *i8);
-            } else {
-                c::printf("Usage: %s [OPTION]... [FILE]...\nPrint or check %s checksums.\nWith no FILE, or when FILE is -, read standard input.\n  --help     display this help and exit\n  --version  output version information and exit\n",
-                          program.data as *i8, program.data as *i8);
-            };
+            gnu_help::emit(program);
             return 0i32;
         };
         if (options_allowed && (a == "--binary" || a == "-b" || a == "--text" || a == "-t")) {
@@ -1425,7 +1420,7 @@ export fn run_b2sum(start: usize, argc: usize) i32 = {
             return 0i32;
         };
         if (options_allowed && a == "--help") {
-            c::printf("Usage: b2sum [OPTION]... [FILE]...\nPrint or check BLAKE2b checksums.\nWith no FILE, or when FILE is -, read standard input.\n  -l, --length=BITS  digest length in bits\n  --tag              create a BSD-style checksum\n  -z, --zero         end each output line with NUL\n      --help         display this help and exit\n      --version      output version information and exit\n");
+            gnu_help::emit("b2sum");
             return 0i32;
         };
         if (options_allowed && (a == "--binary" || a == "-b" || a == "--text" || a == "-t")) {

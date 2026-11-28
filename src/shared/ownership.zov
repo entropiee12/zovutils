@@ -1,6 +1,7 @@
 use std::env as args;
 use std::io;
 use std::vec;
+use help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -31,117 +32,11 @@ export type OwnerSpec = struct {
 };
 
 fn print_chown_help() void = {
-    io::print("Usage: chown [OPTION]... [OWNER][:[GROUP]] FILE...\n" +
-          "  or:  chown [OPTION]... --reference=RFILE FILE...\n" +
-          "Change the owner and/or group of each FILE to OWNER and/or GROUP.\n" +
-          "With --reference, change the owner and group of each FILE to those of RFILE.\n\n" +
-          "  -c, --changes\n" +
-          "         like verbose but report only when a change is made\n" +
-          "  -f, --silent, --quiet\n" +
-          "         suppress most error messages\n" +
-          "  -v, --verbose\n" +
-          "         output a diagnostic for every file processed\n" +
-          "      --dereference\n" +
-          "         affect the referent of each symbolic link (this is\n" +
-          "         the default), rather than the symbolic link itself\n" +
-          "  -h, --no-dereference\n" +
-          "         affect symbolic links instead of any referenced file;\n" +
-          "         useful only on systems that can change the ownership of a symlink\n" +
-          "      --from=CURRENT_OWNER:CURRENT_GROUP\n" +
-          "         change the ownership of each file only if its\n" +
-          "         current owner and/or group match those specified here.\n" +
-          "         Either may be omitted, in which case a match\n" +
-          "         is not required for the omitted attribute\n" +
-          "      --no-preserve-root\n" +
-          "         do not treat '/' specially (the default)\n" +
-          "      --preserve-root\n" +
-          "         fail to operate recursively on '/'\n" +
-          "      --reference=RFILE\n" +
-          "         use RFILE's ownership rather than specifying values.\n" +
-          "         RFILE is always dereferenced if a symbolic link.\n" +
-          "  -R, --recursive\n" +
-          "         operate on files and directories recursively\n\n" +
-          "The following options modify how a hierarchy is traversed when the -R\n" +
-          "option is also specified.  If more than one is specified, only the final\n" +
-          "one takes effect. -P is the default.\n\n" +
-          "  -H\n" +
-          "         if a command line argument is a symlink to a directory, traverse it\n" +
-          "  -L\n" +
-          "         traverse every symbolic link to a directory encountered\n" +
-          "  -P\n" +
-          "         do not traverse any symbolic links\n\n" +
-          "      --help\n" +
-          "         display this help and exit\n" +
-          "      --version\n" +
-          "         output version information and exit\n\n" +
-          "Owner is unchanged if missing.  Group is unchanged if missing, but changed\n" +
-          "to login group if implied by a ':' following a symbolic OWNER.\n" +
-          "OWNER and GROUP may be numeric as well as symbolic.\n\n" +
-          "Examples:\n" +
-          "  chown root /u        Change the owner of /u to \"root\".\n" +
-          "  chown root:staff /u  Likewise, but also change its group to \"staff\".\n" +
-          "  chown -hR root /u    Change the owner of /u and subfiles to \"root\".\n\n" +
-          "Report bugs to: bug-coreutils@gnu.org\n" +
-          "GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n" +
-          "General help using GNU software: <https://www.gnu.org/gethelp/>\n" +
-          "Report any translation bugs to <https://translationproject.org/team/>\n" +
-          "Full documentation <https://www.gnu.org/software/coreutils/chown>\n" +
-          "or available locally via: info '(coreutils) chown invocation'\n");
+    gnu_help::emit("chown");
 };
 
 fn print_chgrp_help() void = {
-    io::print("Usage: chgrp [OPTION]... GROUP FILE...\n" +
-          "  or:  chgrp [OPTION]... --reference=RFILE FILE...\n" +
-          "Change the group of each FILE to GROUP.\n" +
-          "With --reference, change the group of each FILE to that of RFILE.\n\n" +
-          "  -c, --changes\n" +
-          "         like verbose but report only when a change is made\n" +
-          "  -f, --silent, --quiet\n" +
-          "         suppress most error messages\n" +
-          "  -v, --verbose\n" +
-          "         output a diagnostic for every file processed\n" +
-          "      --dereference\n" +
-          "         affect the referent of each symbolic link (this is\n" +
-          "         the default), rather than the symbolic link itself\n" +
-          "  -h, --no-dereference\n" +
-          "         affect symbolic links instead of any referenced file;\n" +
-          "         useful only on systems that can change the ownership of a symlink\n" +
-          "      --from=CURRENT_OWNER:CURRENT_GROUP\n" +
-          "         change the ownership of each file only if its\n" +
-          "         current owner and/or group match those specified here.\n" +
-          "         Either may be omitted, in which case a match\n" +
-          "         is not required for the omitted attribute\n" +
-          "      --no-preserve-root\n" +
-          "         do not treat '/' specially (the default)\n" +
-          "      --preserve-root\n" +
-          "         fail to operate recursively on '/'\n" +
-          "      --reference=RFILE\n" +
-          "         use RFILE's ownership rather than specifying values.\n" +
-          "         RFILE is always dereferenced if a symbolic link.\n" +
-          "  -R, --recursive\n" +
-          "         operate on files and directories recursively\n\n" +
-          "The following options modify how a hierarchy is traversed when the -R\n" +
-          "option is also specified.  If more than one is specified, only the final\n" +
-          "one takes effect. -P is the default.\n\n" +
-          "  -H\n" +
-          "         if a command line argument is a symlink to a directory, traverse it\n" +
-          "  -L\n" +
-          "         traverse every symbolic link to a directory encountered\n" +
-          "  -P\n" +
-          "         do not traverse any symbolic links\n\n" +
-          "      --help\n" +
-          "         display this help and exit\n" +
-          "      --version\n" +
-          "         output version information and exit\n\n" +
-          "Examples:\n" +
-          "  chgrp staff /u      Change the group of /u to \"staff\".\n" +
-          "  chgrp -hR staff /u  Change the group of /u and subfiles to \"staff\".\n\n" +
-          "Report bugs to: bug-coreutils@gnu.org\n" +
-          "GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n" +
-          "General help using GNU software: <https://www.gnu.org/gethelp/>\n" +
-          "Report any translation bugs to <https://translationproject.org/team/>\n" +
-          "Full documentation <https://www.gnu.org/software/coreutils/chgrp>\n" +
-          "or available locally via: info '(coreutils) chgrp invocation'\n");
+    gnu_help::emit("chgrp");
 };
 
 fn is_long_opt(arg: str, keylen: usize, name: str) bool = {
