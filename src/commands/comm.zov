@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use <stdio.h> as c;
 use <string.h> as strc;
@@ -17,7 +18,7 @@ fn prefix(value: str, full: str) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: comm [OPTION]... FILE1 FILE2\nCompare sorted files FILE1 and FILE2 line by line.\n\nWhen FILE1 or FILE2 (not both) is -, read standard input.\n\nWith no options, produce three-column output.  Column one contains\nlines unique to FILE1, column two contains lines unique to FILE2,\nand column three contains lines common to both files.\n  -1     suppress column 1 (lines unique to FILE1)\n  -2     suppress column 2 (lines unique to FILE2)\n  -3     suppress column 3 (lines that appear in both files)\n      --check-order\n         check that the input is correctly sorted,\n         even if all input lines are pairable\n      --nocheck-order\n         do not check that the input is correctly sorted\n      --output-delimiter=STR\n         separate columns with STR\n      --total\n         output a summary\n  -z, --zero-terminated\n         line delimiter is NUL, not newline\n      --help\n         display this help and exit\n      --version\n         output version information and exit\n\nComparisons honor the rules specified by 'LC_COLLATE'.\n\nExamples:\n  comm -12 file1 file2  Print only lines present in both file1 and file2.\n  comm -3 file1 file2  Print lines in file1 not in file2, and vice versa.\n\nReport bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\nGeneral help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\nFull documentation <https://www.gnu.org/software/coreutils/comm>\nor available locally via: info '(coreutils) comm invocation'\n");
+    gnu_help::emit("comm");
 };
 
 type CommLine = struct {
@@ -297,11 +298,6 @@ export fn run(start: usize, argc: usize) i32 = {
 
     if (status == 0 && total) {
         if (!emit_total(only_a, only_b, common, delimiter, terminator)) { status = 1; };
-    };
-
-    if (path1 == "-" && path2 == "-") {
-        c::fprintf(c::stderr, "comm: -\n");
-        status = 1;
     };
 
     mem::freeptr[u8](line_a.data);

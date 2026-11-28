@@ -10,8 +10,7 @@ def dual_stdin_case(s: Suite) -> None:
     zov = s._run([str(s.zovutils), "comm", "-", "-"], data)
     gnu = s._run(["comm", "-", "-"], data, env=gnu_env)
     s.count += 1
-    allowed_diagnostics = {b"comm: -\n", b"comm: -: Bad file descriptor\n"}
-    if zov[:2] != gnu[:2] or zov[2] not in allowed_diagnostics or gnu[2] not in allowed_diagnostics:
+    if zov != gnu:
         raise ParityFailure(f"comm dual-stdin behavior differs: zov={zov!r} gnu={gnu!r}")
 
 
