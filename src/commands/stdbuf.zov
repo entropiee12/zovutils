@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -14,14 +15,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: stdbuf OPTION... COMMAND\n" +
-                        "Run COMMAND, with modified buffering operations for its standard streams.\n" +
-                        "  -i, --input=MODE   adjust standard input stream buffering\n" +
-                        "  -o, --output=MODE  adjust standard output stream buffering\n" +
-                        "  -e, --error=MODE   adjust standard error stream buffering\n" +
-                        "      --help         display this help and exit\n" +
-                        "      --version      output version information and exit\n" +
-                        "If MODE is 'L' the stream is line buffered, '0' unbuffered, or a number optionally followed by a size suffix.");
+            gnu_help::emit("stdbuf");
             return 0i32;
         };
         if (a == "--version") {
@@ -100,7 +94,13 @@ export fn run(start: usize, argc: usize) i32 = {
         };
 
         if (platform_process::zov_stdbuf_size(val.data as *i8) == 0i32) {
-            c::fprintf(c::stderr, "stdbuf: invalid mode '%s'\n\0".data as *i8, val.data as *i8);
+            let mut option_name: str = "-e";
+            if (which == 0i32) {
+                option_name = "-i";
+            } else if (which == 1i32) {
+                option_name = "-o";
+            };
+            c::fprintf(c::stderr, "stdbuf: invalid %s argument '%s'\n\0".data as *i8, option_name.data as *i8, val.data as *i8);
             return 125i32;
         };
 
