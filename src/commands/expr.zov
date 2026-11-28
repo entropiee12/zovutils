@@ -1,4 +1,5 @@
 use std::env as args;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_regex.h> as platform_regex;
@@ -336,7 +337,7 @@ export fn run(start: usize, argc: usize) i32 = {
     if (count == 1usize) {
         let first: str = args::argat(start);
         if (first == "--help") {
-            c::fputs("Usage: expr EXPRESSION\n  --help     display this help and exit\n  --version  output version information and exit\n", c::stdout);
+            gnu_help::emit("expr");
             return 0;
         };
         if (first == "--version") {

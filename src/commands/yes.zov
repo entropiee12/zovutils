@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec as vec;
 use std::mem as mem;
 use <stdio.h> as c;
@@ -14,19 +15,7 @@ fn usage_error() void = {
 };
 
 fn help() void = {
-    io::print("Usage: yes [STRING]...\n");
-    io::print("  or:  yes OPTION\n");
-    io::print("Repeatedly output a line with all specified STRING(s), or 'y'.\n\n");
-    io::print("      --help\n");
-    io::print("         display this help and exit\n");
-    io::print("      --version\n");
-    io::print("         output version information and exit\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/yes>\n");
-    io::print("or available locally via: info '(coreutils) yes invocation'\n");
+    gnu_help::emit("yes");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

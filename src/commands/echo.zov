@@ -1,45 +1,13 @@
 use std::env;
 use std::io;
+use shared::help as gnu_help;
 use std::vec as vec;
 use <stdio.h> as c;
 use <platform_env.h> as platform_env;
 use shared::io as stream;
 
 fn help() void = {
-    io::print("Usage: echo [SHORT-OPTION]... [STRING]...\n");
-    io::print("  or:  echo LONG-OPTION\n");
-    io::print("Echo the STRING(s) to standard output.\n\n");
-    io::print("  -n     do not output the trailing newline\n");
-    io::print("  -e     enable interpretation of backslash escapes\n");
-    io::print("  -E     disable interpretation of backslash escapes (default)\n");
-    io::print("      --help\n");
-    io::print("         display this help and exit\n");
-    io::print("      --version\n");
-    io::print("         output version information and exit\n\n");
-    io::print("If -e is in effect, the following sequences are recognized:\n\n");
-    io::print("  \\\\      backslash\n");
-    io::print("  \\a      alert (BEL)\n");
-    io::print("  \\b      backspace\n");
-    io::print("  \\c      produce no further output\n");
-    io::print("  \\e      escape\n");
-    io::print("  \\f      form feed\n");
-    io::print("  \\n      new line\n");
-    io::print("  \\r      carriage return\n");
-    io::print("  \\t      horizontal tab\n");
-    io::print("  \\v      vertical tab\n");
-    io::print("  \\0NNN   byte with octal value NNN (1 to 3 digits)\n");
-    io::print("  \\xHH    byte with hexadecimal value HH (1 to 2 digits)\n\n");
-    io::print("Your shell may have its own version of echo, which usually supersedes\n");
-    io::print("the version described here.  Please refer to your shell's documentation\n");
-    io::print("for details about the options it supports.\n\n");
-    io::print("Consider using the printf(1) command instead,\n");
-    io::print("as it avoids problems when outputting option-like strings.\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/echo>\n");
-    io::print("or available locally via: info '(coreutils) echo invocation'\n");
+    gnu_help::emit("echo");
 };
 
 fn optionchar(b: u8) bool = {

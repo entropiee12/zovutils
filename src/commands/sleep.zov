@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use <stdio.h> as c;
 use <stdlib.h> as libc;
@@ -36,21 +37,7 @@ fn sleep_interval(text: str) i32 = {
 };
 
 fn help() void = {
-    io::print("Usage: sleep NUMBER[SUFFIX]...\n");
-    io::print("  or:  sleep OPTION\n");
-    io::print("Pause for NUMBER seconds, where NUMBER is an integer or floating-point.\n");
-    io::print("SUFFIX may be 's','m','h', or 'd', for seconds, minutes, hours, days.\n");
-    io::print("With multiple arguments, pause for the sum of their values.\n\n");
-    io::print("      --help\n");
-    io::print("         display this help and exit\n");
-    io::print("      --version\n");
-    io::print("         output version information and exit\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/sleep>\n");
-    io::print("or available locally via: info '(coreutils) sleep invocation'\n");
+    gnu_help::emit("sleep");
 };
 
 fn invalid_interval(value: str) void = {

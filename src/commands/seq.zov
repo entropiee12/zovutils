@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec;
 use <stdio.h> as c;
 use <stdlib.h> as stdlib;
@@ -11,38 +12,7 @@ fn usage_error() void = {
 };
 
 fn help() void = {
-    io::print("Usage: seq [OPTION]... LAST\n");
-    io::print("  or:  seq [OPTION]... FIRST LAST\n");
-    io::print("  or:  seq [OPTION]... FIRST INCREMENT LAST\n");
-    io::print("Print numbers from FIRST to LAST, in steps of INCREMENT.\n\n");
-    io::print("Mandatory arguments to long options are mandatory for short options too.\n");
-    io::print("  -f, --format=FORMAT\n");
-    io::print("         use printf style floating-point FORMAT\n");
-    io::print("  -s, --separator=STRING\n");
-    io::print("         use STRING to separate numbers (default: \\n)\n");
-    io::print("  -w, --equal-width\n");
-    io::print("         equalize width by padding with leading zeroes\n");
-    io::print("      --help\n");
-    io::print("         display this help and exit\n");
-    io::print("      --version\n");
-    io::print("         output version information and exit\n\n");
-    io::print("If FIRST or INCREMENT is omitted, it defaults to 1.  That is, an\n");
-    io::print("omitted INCREMENT defaults to 1 even when LAST is smaller than FIRST.\n");
-    io::print("The sequence of numbers ends when the sum of the current number and\n");
-    io::print("INCREMENT would become greater than LAST.\n");
-    io::print("FIRST, INCREMENT, and LAST are interpreted as floating point values.\n");
-    io::print("INCREMENT is usually positive if FIRST is smaller than LAST, and\n");
-    io::print("INCREMENT is usually negative if FIRST is greater than LAST.\n");
-    io::print("INCREMENT must not be 0; none of FIRST, INCREMENT and LAST may be NaN.\n");
-    io::print("FORMAT must be suitable for printing one argument of type 'double';\n");
-    io::print("it defaults to %.PRECf if FIRST, INCREMENT, and LAST are all fixed point\n");
-    io::print("decimal numbers with maximum precision PREC, and to %g otherwise.\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/seq>\n");
-    io::print("or available locally via: info '(coreutils) seq invocation'\n");
+    gnu_help::emit("seq");
 };
 
 fn longkey(arg: str) str = {

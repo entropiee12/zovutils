@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec;
@@ -41,7 +42,7 @@ fn find_or_add(nodes_tok: &mut vec::Vec[Token], nodes_indegree: &mut vec::Vec[us
 };
 
 fn print_help() = {
-    c::fputs("Usage: tsort [OPTION] [FILE]\nWrite totally ordered list consistent with the partial ordering in FILE.\nWith no FILE, or when FILE is -, read standard input.\n      --help     display this help and exit\n      --version  output version information and exit\n", c::stdout);
+    gnu_help::emit("tsort");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

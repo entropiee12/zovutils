@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use shared::io as stream;
 use <platform_process.h> as process;
@@ -12,24 +13,7 @@ fn longkey(arg: str) str = {
 };
 
 fn help() void = {
-    io::print("Usage: printenv [OPTION] [VARIABLE]...\n");
-    io::print("Print the values of the specified environment VARIABLE(s).\n");
-    io::print("If no VARIABLE is specified, print name and value pairs for them all.\n\n");
-    io::print("  -0, --null\n");
-    io::print("         end each output line with NUL, not newline\n");
-    io::print("      --help\n");
-    io::print("         display this help and exit\n");
-    io::print("      --version\n");
-    io::print("         output version information and exit\n\n");
-    io::print("Your shell may have its own version of printenv, which usually supersedes\n");
-    io::print("the version described here.  Please refer to your shell's documentation\n");
-    io::print("for details about the options it supports.\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/printenv>\n");
-    io::print("or available locally via: info '(coreutils) printenv invocation'\n");
+    gnu_help::emit("printenv");
 };
 
 fn usage_error() void = {

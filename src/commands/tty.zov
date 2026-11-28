@@ -1,21 +1,12 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <unistd.h> as posix;
 use shared::io as stream;
 
 fn help() void = {
-    io::print("Usage: tty [OPTION]...\n");
-    io::print("Print the file name of the terminal connected to standard input.\n\n");
-    io::print("  -s, --silent, --quiet  print nothing, only return an exit status\n");
-    io::print("      --help             display this help and exit\n");
-    io::print("      --version          output version information and exit\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/tty>\n");
-    io::print("or available locally via: info '(coreutils) tty invocation'\n");
+    gnu_help::emit("tty");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

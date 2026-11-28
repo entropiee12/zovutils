@@ -1,5 +1,6 @@
 use std::env;
 use std::io;
+use shared::help as gnu_help;
 use std::vec as vec;
 use <stdio.h> as c;
 use <platform_env.h> as platform_env;
@@ -20,25 +21,7 @@ fn longhasvalue(arg: str) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: dirname [OPTION] NAME...\n");
-    io::print("Output each NAME with its last non-slash component and trailing slashes\n");
-    io::print("removed; if NAME contains no /'s, output '.' (meaning the current directory).\n\n");
-    io::print("  -z, --zero\n");
-    io::print("         end each output line with NUL, not newline\n");
-    io::print("      --help\n");
-    io::print("         display this help and exit\n");
-    io::print("      --version\n");
-    io::print("         output version information and exit\n\n");
-    io::print("Examples:\n");
-    io::print("  dirname /usr/bin/          -> \"/usr\"\n");
-    io::print("  dirname dir1/str dir2/str  -> \"dir1\" followed by \"dir2\"\n");
-    io::print("  dirname stdio.h            -> \".\"\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/dirname>\n");
-    io::print("or available locally via: info '(coreutils) dirname invocation'\n");
+    gnu_help::emit("dirname");
 };
 
 fn tryhelp() void = {

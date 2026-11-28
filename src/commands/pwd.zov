@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use <stdio.h> as c;
 use <unistd.h> as posix;
@@ -9,26 +10,7 @@ use <platform_errno.h> as platform_errno;
 use shared::io as stream;
 
 fn help() void = {
-    io::print("Usage: pwd [OPTION]...\n");
-    io::print("Print the full filename of the current working directory.\n\n");
-    io::print("  -L, --logical\n");
-    io::print("         use PWD from environment, even if it contains symlinks\n");
-    io::print("  -P, --physical\n");
-    io::print("         resolve all symlinks\n");
-    io::print("      --help\n");
-    io::print("         display this help and exit\n");
-    io::print("      --version\n");
-    io::print("         output version information and exit\n\n");
-    io::print("If no option is specified, -P is assumed.\n\n");
-    io::print("Your shell may have its own version of pwd, which usually supersedes\n");
-    io::print("the version described here.  Please refer to your shell's documentation\n");
-    io::print("for details about the options it supports.\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/pwd>\n");
-    io::print("or available locally via: info '(coreutils) pwd invocation'\n");
+    gnu_help::emit("pwd");
 };
 
 fn usage_error() void = {
