@@ -1,14 +1,11 @@
+use shared::help as gnu_help;
 use std::env as args;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_terminal.h> as platform_terminal;
 
 fn print_help() = {
-    c::fputs("Usage: stty [-F DEVICE | --file=DEVICE] [SETTING]...\n", c::stdout);
-    c::fputs("  -a, --all       print all current settings in human-readable form\n", c::stdout);
-    c::fputs("  -g, --save      print all current settings in a stty-readable form\n", c::stdout);
-    c::fputs("      --help      display this help and exit\n", c::stdout);
-    c::fputs("      --version   output version information and exit\n", c::stdout);
+    gnu_help::emit("stty");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

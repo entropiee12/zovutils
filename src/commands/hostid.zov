@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <platform_hostid.h> as platform_hostid;
 use <stdio.h> as c;
 
@@ -7,10 +8,7 @@ export fn run(start: usize, argc: usize) i32 = {
     for (let i in start..argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: hostid [OPTION]");
-            io::println("Print the numeric identifier for the current host.");
-            io::println("  --help     display this help and exit");
-            io::println("  --version  output version information and exit");
+            gnu_help::emit("hostid");
             return 0i32;
         };
         if (a == "--version") {

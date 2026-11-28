@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <unistd.h> as u;
 use <stdio.h> as c;
 use <stdlib.h> as stdlib;
@@ -29,7 +30,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: nice [OPTION] [COMMAND [ARG]...]\nRun COMMAND with an adjusted niceness.\n  -n, --adjustment=N  add integer N to the priority\n      --help          display this help and exit\n      --version       output version information and exit");
+            gnu_help::emit("nice");
             return 0i32;
         };
         if (a == "--version") {

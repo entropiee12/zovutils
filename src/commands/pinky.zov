@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::vec as vec;
 use <stdio.h> as c;
@@ -5,19 +6,7 @@ use <string.h> as strc;
 use <platform_utmpx.h> as platform_utmpx;
 
 fn print_help() = {
-    c::fputs("Usage: pinky [OPTION]... [USER]...\n", c::stdout);
-    c::fputs("  -l             produce long format output for USERs\n", c::stdout);
-    c::fputs("  -b             omit home directory and shell in long format\n", c::stdout);
-    c::fputs("  -h             omit project file in long format\n", c::stdout);
-    c::fputs("  -p             omit plan file in long format\n", c::stdout);
-    c::fputs("  -s             do short format output (default)\n", c::stdout);
-    c::fputs("  -f             omit headings in short format\n", c::stdout);
-    c::fputs("  -w             omit full name in short format\n", c::stdout);
-    c::fputs("  -i             omit full name and remote host in short format\n", c::stdout);
-    c::fputs("  -q             omit full name, remote host and idle time in short format\n", c::stdout);
-    c::fputs("      --lookup   attempt to canonicalize hostnames via DNS\n", c::stdout);
-    c::fputs("      --help     display this help and exit\n", c::stdout);
-    c::fputs("      --version  output version information and exit\n", c::stdout);
+    gnu_help::emit("pinky");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

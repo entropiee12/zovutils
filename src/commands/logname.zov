@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <unistd.h> as u;
 use <stdio.h> as c;
 
@@ -7,7 +8,7 @@ export fn run(start: usize, argc: usize) i32 = {
     for (let i in start..argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: logname [OPTION]\nPrint the name of the current user.\n  --help     display this help and exit\n  --version  output version information and exit");
+            gnu_help::emit("logname");
             return 0i32;
         };
         if (a == "--version") {

@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <stdlib.h> as stdlib;
@@ -44,13 +45,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: date [OPTION]... [+FORMAT]\n" +
-                        "Display the current time in the given FORMAT.\n" +
-                        "  -u, --utc, --universal  print or set Coordinated Universal Time (UTC)\n" +
-                        "  -d, --date=STRING       display time described by STRING, not now\n" +
-                        "  -r, --reference=FILE    display the last modification time of FILE\n" +
-                        "      --help              display this help and exit\n" +
-                        "      --version           output version information and exit");
+            gnu_help::emit("date");
             return 0i32;
         };
         if (a == "--version") {

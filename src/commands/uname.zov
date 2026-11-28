@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -15,20 +16,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: uname [OPTION]...\n" +
-                        "Print certain system information.\n" +
-                        "  -a, --all                print all information, in the following order,\n" +
-                        "                             except omit -p and -i if unknown\n" +
-                        "  -s, --kernel-name        print the kernel name\n" +
-                        "  -n, --nodename           print the network node hostname\n" +
-                        "  -r, --kernel-release     print the kernel release\n" +
-                        "  -v, --kernel-version     print the kernel version\n" +
-                        "  -m, --machine            print the machine hardware name\n" +
-                        "  -p, --processor          print the processor type (non-portable)\n" +
-                        "  -i, --hardware-platform  print the hardware platform (non-portable)\n" +
-                        "  -o, --operating-system   print the operating system\n" +
-                        "      --help               display this help and exit\n" +
-                        "      --version            output version information and exit");
+            gnu_help::emit("uname");
             return 0i32;
         };
         if (a == "--version") {

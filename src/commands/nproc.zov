@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <stdlib.h> as stdlib;
 use <platform_process.h> as platform_process;
@@ -12,7 +13,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: nproc [OPTION]...\nPrint the number of processing units available.\n\n      --all       print the number of installed processors\n      --ignore=N  if possible, exclude N processing units\n      --help      display this help and exit\n      --version   output version information and exit\n\nReport bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>");
+            gnu_help::emit("nproc");
             return 0i32;
         };
         if (a == "--version") {

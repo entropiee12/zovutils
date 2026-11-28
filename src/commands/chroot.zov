@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <stdlib.h> as stdlib;
@@ -12,10 +13,7 @@ export fn run(start: usize, argc: usize) i32 = {
         let a: str = args::argat(i);
         if (a.len > 0usize && a.data[0usize] == 45u8 && a != "-") {
             if (a == "--help") {
-                io::println("Usage: chroot NEWROOT [COMMAND [ARG]...]\n" +
-                            "Run COMMAND with root directory set to NEWROOT.\n" +
-                            "      --help     display this help and exit\n" +
-                            "      --version  output version information and exit");
+                gnu_help::emit("chroot");
                 return 0i32;
             };
             if (a == "--version") {

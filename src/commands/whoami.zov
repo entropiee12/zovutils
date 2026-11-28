@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <platform_identity.h> as platform_identity;
 
@@ -8,10 +9,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: whoami [OPTION]...\n" +
-                        "Print the user name associated with the current effective user ID.\n" +
-                        "  --help     display this help and exit\n" +
-                        "  --version  output version information and exit");
+            gnu_help::emit("whoami");
             return 0i32;
         };
         if (a == "--version") {

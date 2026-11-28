@@ -1,26 +1,10 @@
+use shared::help as gnu_help;
 use std::env as args;
 use <stdio.h> as c;
 use <platform_utmpx.h> as platform_utmpx;
 
 fn print_help() = {
-    c::fputs("Usage: who [OPTION]... [ FILE | ARG1 ARG2 ]\n", c::stdout);
-    c::fputs("Print information about users who are currently logged in.\n", c::stdout);
-    c::fputs("  -a, --all       same as -b -d --login -p -r -t -T -u\n", c::stdout);
-    c::fputs("  -b, --boot      time of last system boot\n", c::stdout);
-    c::fputs("  -d, --dead      print dead processes\n", c::stdout);
-    c::fputs("  -H, --heading   print line of column headings\n", c::stdout);
-    c::fputs("  -l, --login     print system login processes\n", c::stdout);
-    c::fputs("      --lookup    attempt to canonicalize hostnames via DNS\n", c::stdout);
-    c::fputs("  -m              only hostname and user associated with standard input\n", c::stdout);
-    c::fputs("  -p, --process   print active processes spawned by init\n", c::stdout);
-    c::fputs("  -q, --count     print only login names and number of users logged on\n", c::stdout);
-    c::fputs("  -r, --runlevel  print current runlevel\n", c::stdout);
-    c::fputs("  -s, --short     print only name, line, and time (default)\n", c::stdout);
-    c::fputs("  -t, --time      print last system clock change\n", c::stdout);
-    c::fputs("  -T, -w, --mesg  add user's message status\n", c::stdout);
-    c::fputs("  -u, --users     list logged-in users, including idle time\n", c::stdout);
-    c::fputs("      --help      display this help and exit\n", c::stdout);
-    c::fputs("      --version   output version information and exit\n", c::stdout);
+    gnu_help::emit("who");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -16,15 +17,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: timeout [OPTION] DURATION COMMAND [ARG]...\n" +
-                        "Start COMMAND, and kill it if still running after DURATION.\n" +
-                        "  -f, --foreground       do not create a separate process group\n" +
-                        "  -k, --kill-after=DURATION  send KILL if COMMAND is still running\n" +
-                        "  -p, --preserve-status  exit with the same status as COMMAND\n" +
-                        "  -s, --signal=SIGNAL    specify the signal to send on timeout\n" +
-                        "  -v, --verbose          diagnose the signal sent\n" +
-                        "      --help             display this help and exit\n" +
-                        "      --version          output version information and exit");
+            gnu_help::emit("timeout");
             return 0i32;
         };
         if (a == "--version") {

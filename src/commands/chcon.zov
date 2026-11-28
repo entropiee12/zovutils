@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec;
 use <stdio.h> as c;
 use <string.h> as strc;
@@ -13,12 +14,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: chcon [OPTION]... CONTEXT FILE...\n" +
-                        "Change the security context of each FILE to CONTEXT.\n" +
-                        "  -h, --no-dereference  affect symbolic links instead of referenced files\n" +
-                        "  -R, --recursive       operate on files and directories recursively\n" +
-                        "      --help             display this help and exit\n" +
-                        "      --version          output version information and exit");
+            gnu_help::emit("chcon");
             return 0i32;
         };
         if (a == "--version") {

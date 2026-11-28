@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -34,17 +35,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            io::println("Usage: id [OPTION]... [USER]\n" +
-                        "Print user and group information for the specified USER, or the current user.\n" +
-                        "  -a             ignore, for compatibility with other versions\n" +
-                        "  -u, --user      print only the effective user ID\n" +
-                        "  -g, --group     print only the effective group ID\n" +
-                        "  -G, --groups    print all group IDs\n" +
-                        "  -n, --name      print a name instead of a number\n" +
-                        "  -r, --real      print the real ID instead of the effective ID\n" +
-                        "  -Z, --context   print only the security context\n" +
-                        "      --help      display this help and exit\n" +
-                        "      --version   output version information and exit");
+            gnu_help::emit("id");
             return 0i32;
         };
         if (a == "--version") {

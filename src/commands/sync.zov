@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec as vec;
 use <stdio.h> as c;
 use <unistd.h> as posix;
@@ -9,18 +10,7 @@ use <platform_errno.h> as platform_errno;
 use shared::io as stream;
 
 fn help() void = {
-    io::print("Usage: sync [OPTION]... [FILE]...\n");
-    io::print("Synchronize cached writes to persistent storage.\n\n");
-    io::print("  -d, --data             sync only file data, not metadata\n");
-    io::print("  -f, --file-system      sync the file systems that contain the files\n");
-    io::print("      --help             display this help and exit\n");
-    io::print("      --version          output version information and exit\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/sync>\n");
-    io::print("or available locally via: info '(coreutils) sync invocation'\n");
+    gnu_help::emit("sync");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

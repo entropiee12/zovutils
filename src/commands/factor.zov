@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec;
 use <stdio.h> as c;
 use <ctype.h> as ctype;
@@ -799,18 +800,7 @@ fn factor_stdin(exponents: bool) i32 = {
 };
 
 fn print_help() void = {
-    io::println("Usage: factor [OPTION] [NUMBER]...");
-    io::println("Print the prime factors of each specified integer NUMBER.  If none");
-    io::println("are specified on the command line, read them from standard input.\n");
-    io::println("  -h, --exponents\n         print repeated factors in form p^e unless e is 1");
-    io::println("      --help\n         display this help and exit");
-    io::println("      --version\n         output version information and exit\n");
-    io::println("Report bugs to: bug-coreutils@gnu.org");
-    io::println("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>");
-    io::println("General help using GNU software: <https://www.gnu.org/gethelp/>");
-    io::println("Report any translation bugs to <https://translationproject.org/team/>");
-    io::println("Full documentation <https://www.gnu.org/software/coreutils/factor>");
-    io::println("or available locally via: info '(coreutils) factor invocation'");
+    gnu_help::emit("factor");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

@@ -1,12 +1,10 @@
+use shared::help as gnu_help;
 use std::env as args;
 use <stdio.h> as c;
 use <platform_utmpx.h> as platform_utmpx;
 
 fn print_help() = {
-    c::fputs("Usage: users [OPTION]... [FILE]\n", c::stdout);
-    c::fputs("Print the user names of users currently logged in.\n", c::stdout);
-    c::fputs("  --help     display this help and exit\n", c::stdout);
-    c::fputs("  --version  output version information and exit\n", c::stdout);
+    gnu_help::emit("users");
 };
 
 export fn run(start: usize, argc: usize) i32 = {
