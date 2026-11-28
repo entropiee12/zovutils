@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io as io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
@@ -59,7 +60,7 @@ export fn run(start: usize, argc: usize) i32 = {
     while (i < argc) {
         let a: str = args::argat(i);
         if (a == "--help") {
-            c::fputs("Usage: mknod [OPTION]... NAME TYPE [MAJOR MINOR]\nCreate the special file NAME of the given TYPE.\n  -m, --mode=MODE  set file permission bits to MODE, not a=rw - umask\n  TYPE: b block device, c or u character device, p FIFO\n      --help       display this help and exit\n      --version    output version information and exit\n", c::stdout);
+            gnu_help::emit("mknod");
             return 0i32;
         };
         if (a == "--version") {

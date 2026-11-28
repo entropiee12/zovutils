@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec;
@@ -18,7 +19,7 @@ fn is_option_prefix(arg: str, opt: str) bool = {
 };
 
 fn print_help() = {
-    c::fputs("Usage: mkdir [OPTION]... DIRECTORY...\nCreate the DIRECTORY(ies), if they do not already exist.\n\nMandatory arguments to long options are mandatory for short options too.\n  -m, --mode=MODE\n         set file mode (as in chmod), not a=rwx - umask\n  -p, --parents\n         no error if existing, make parent directories as needed,\n         with their file modes unaffected by any -m option\n  -v, --verbose\n         print a message for each created directory\n  -Z\n         set SELinux security context of each created directory\n         to the default type\n      --context[=CTX]\n         like -Z, or if CTX is specified then set the\n         SELinux or SMACK security context to CTX\n      --help\n         display this help and exit\n      --version\n         output version information and exit\n\nReport bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\nGeneral help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\nFull documentation <https://www.gnu.org/software/coreutils/mkdir>\nor available locally via: info '(coreutils) mkdir invocation'\n", c::stdout);
+    gnu_help::emit("mkdir");
 };
 
 fn mkdir_error(path: *i8, error: i32) = {

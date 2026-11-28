@@ -1,10 +1,11 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use <stdio.h> as c;
 use <platform_path.h> as platform_path;
 
 fn print_help() = {
-    c::fputs("Usage: pathchk [OPTION]... NAME...\nDiagnose invalid or non-portable file names.\n\n  -p     check for most POSIX systems\n  -P     check for empty names and leading \"-\"\n      --portability  check for all POSIX systems (equivalent to -p -P)\n      --help         display this help and exit\n      --version      output version information and exit\n\nReport bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\nGeneral help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\nFull documentation <https://www.gnu.org/software/coreutils/pathchk>\nor available locally via: info '(coreutils) pathchk invocation'\n", c::stdout);
+    gnu_help::emit("pathchk");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

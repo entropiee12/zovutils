@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec;
 use <stdio.h> as c;
 use <string.h> as strc;
@@ -7,26 +8,7 @@ use <platform_errno.h> as platform_errno;
 use <platform_path.h> as platform_path;
 
 fn print_help() void = {
-    io::print("Usage: realpath [OPTION]... FILE...\n" +
-          "Print the resolved absolute file name.\n" +
-          "  -E, --canonicalize             all but the last component must exist (default)\n" +
-          "  -e, --canonicalize-existing    all components of the path must exist\n" +
-          "  -m, --canonicalize-missing     no path components need exist or be a directory\n" +
-          "  -L, --logical                  resolve '..' components before symlinks\n" +
-          "  -P, --physical                 resolve symlinks as encountered (default)\n" +
-          "  -q, --quiet                    suppress most error messages\n" +
-          "      --relative-to=DIR          print the resolved path relative to DIR\n" +
-          "      --relative-base=DIR        print absolute paths unless below DIR\n" +
-          "  -s, --strip, --no-symlinks     don't expand symlinks\n" +
-          "  -z, --zero                     end each output line with NUL\n" +
-          "      --help                     display this help and exit\n" +
-          "      --version                  output version information and exit\n\n" +
-          "Report bugs to: bug-coreutils@gnu.org\n" +
-          "GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n" +
-          "General help using GNU software: <https://www.gnu.org/gethelp/>\n" +
-          "Report any translation bugs to <https://translationproject.org/team/>\n" +
-          "Full documentation <https://www.gnu.org/software/coreutils/realpath>\n" +
-          "or available locally via: info '(coreutils) realpath invocation'\n");
+    gnu_help::emit("realpath");
 };
 
 fn is_option_prefix(key: str, name: str) bool = {

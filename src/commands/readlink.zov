@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec;
 use <unistd.h> as u;
 use <stdio.h> as c;
@@ -9,29 +10,7 @@ use <platform_errno.h> as platform_errno;
 use <platform_path.h> as platform_path;
 
 fn print_help() void = {
-    io::print("Usage: readlink [OPTION]... FILE...\n" +
-          "Print value of a symbolic link or canonical file name\n\n" +
-          "  -f, --canonicalize             canonicalize by following every symlink\n" +
-          "                                 in every component of the given name recursively;\n" +
-          "                                 all but the last component must exist\n" +
-          "  -e, --canonicalize-existing    canonicalize by following every symlink\n" +
-          "                                 in every component of the given name recursively;\n" +
-          "                                 all components must exist\n" +
-          "  -m, --canonicalize-missing     canonicalize by following every symlink\n" +
-          "                                 in every component of the given name recursively,\n" +
-          "                                 without requirements on components existence\n" +
-          "  -n, --no-newline               do not output the trailing delimiter\n" +
-          "  -q, --quiet, -s, --silent      suppress most error messages\n" +
-          "  -v, --verbose                  report error messages\n" +
-          "  -z, --zero                     end each output line with NUL\n" +
-          "      --help                      display this help and exit\n" +
-          "      --version                   output version information and exit\n\n" +
-          "Report bugs to: bug-coreutils@gnu.org\n" +
-          "GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n" +
-          "General help using GNU software: <https://www.gnu.org/gethelp/>\n" +
-          "Report any translation bugs to <https://translationproject.org/team/>\n" +
-          "Full documentation <https://www.gnu.org/software/coreutils/readlink>\n" +
-          "or available locally via: info '(coreutils) readlink invocation'\n");
+    gnu_help::emit("readlink");
 };
 
 fn is_option_prefix(key: str, name: str) bool = {

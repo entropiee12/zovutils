@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec;
 use <stdio.h> as c;
 use <string.h> as strc;
@@ -18,51 +19,7 @@ type ChmodOptions = struct {
 };
 
 fn print_help() void = {
-    io::print("Usage: chmod [OPTION]... MODE[,MODE]... FILE...\n" +
-          "  or:  chmod [OPTION]... OCTAL-MODE FILE...\n" +
-          "  or:  chmod [OPTION]... --reference=RFILE FILE...\n" +
-          "Change the mode of each FILE to MODE.\n" +
-          "With --reference, change the mode of each FILE to that of RFILE.\n\n" +
-          "  -c, --changes\n" +
-          "         like verbose but report only when a change is made\n" +
-          "  -f, --silent, --quiet\n" +
-          "         suppress most error messages\n" +
-          "  -v, --verbose\n" +
-          "         output a diagnostic for every file processed\n" +
-          "      --dereference\n" +
-          "         affect the referent of each symbolic link,\n" +
-          "         rather than the symbolic link itself\n" +
-          "  -h, --no-dereference\n" +
-          "         affect each symbolic link, rather than the referent\n" +
-          "      --no-preserve-root\n" +
-          "         do not treat '/' specially (the default)\n" +
-          "      --preserve-root\n" +
-          "         fail to operate recursively on '/'\n" +
-          "      --reference=RFILE\n" +
-          "         use RFILE's mode instead of specifying MODE values.\n" +
-          "         RFILE is always dereferenced if a symbolic link.\n" +
-          "  -R, --recursive\n" +
-          "         change files and directories recursively\n\n" +
-          "The following options modify how a hierarchy is traversed when the -R\n" +
-          "option is also specified.  If more than one is specified, only the final\n" +
-          "one takes effect. -H is the default.\n\n" +
-          "  -H\n" +
-          "         if a command line argument is a symlink to a directory, traverse it\n" +
-          "  -L\n" +
-          "         traverse every symbolic link to a directory encountered\n" +
-          "  -P\n" +
-          "         do not traverse any symbolic links\n\n" +
-          "      --help\n" +
-          "         display this help and exit\n" +
-          "      --version\n" +
-          "         output version information and exit\n\n" +
-          "Each MODE is of the form '[ugoa]*([-+=]([rwxXst]*|[ugo]))+|[-+=][0-7]+'.\n\n" +
-          "Report bugs to: bug-coreutils@gnu.org\n" +
-          "GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n" +
-          "General help using GNU software: <https://www.gnu.org/gethelp/>\n" +
-          "Report any translation bugs to <https://translationproject.org/team/>\n" +
-          "Full documentation <https://www.gnu.org/software/coreutils/chmod>\n" +
-          "or available locally via: info '(coreutils) chmod invocation'\n");
+    gnu_help::emit("chmod");
 };
 
 fn is_long_opt(arg: str, keylen: usize, name: str) bool = {

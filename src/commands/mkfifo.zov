@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec;
@@ -17,7 +18,7 @@ fn is_option_prefix(arg: str, opt: str) bool = {
 };
 
 fn print_help() = {
-    c::fputs("Usage: mkfifo [OPTION]... NAME...\nCreate named pipes (FIFOs) with the given NAMEs.\n\nMandatory arguments to long options are mandatory for short options too.\n  -m, --mode=MODE\n         set file permission bits to MODE, not a=rw - umask\n  -Z\n         set the SELinux security context to default type\n      --context[=CTX]\n         like -Z, or if CTX is specified then set the\n         SELinux or SMACK security context to CTX\n      --help\n         display this help and exit\n      --version\n         output version information and exit\n\nReport bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\nGeneral help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\nFull documentation <https://www.gnu.org/software/coreutils/mkfifo>\nor available locally via: info '(coreutils) mkfifo invocation'\n", c::stdout);
+    gnu_help::emit("mkfifo");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

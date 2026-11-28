@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::vec as vec;
 use <stdlib.h> as stdlib;
@@ -8,14 +9,7 @@ use <platform_errno.h> as platform_errno;
 use <dircolors_database.h> as dircolors_db;
 
 fn print_help() = {
-    c::fputs("Usage: dircolors [OPTION]... [FILE]\n", c::stdout);
-    c::fputs("Output commands to set the LS_COLORS environment variable.\n", c::stdout);
-    c::fputs("  -b, --sh, --bourne-shell  output Bourne shell code\n", c::stdout);
-    c::fputs("  -c, --csh, --c-shell      output C shell code\n", c::stdout);
-    c::fputs("  -p, --print-database      output defaults\n", c::stdout);
-    c::fputs("      --print-ls-colors      output escaped colors for display\n", c::stdout);
-    c::fputs("      --help                 display this help and exit\n", c::stdout);
-    c::fputs("      --version              output version information and exit\n", c::stdout);
+    gnu_help::emit("dircolors");
 };
 
 fn map_key(s: str) str = {

@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec;
@@ -65,7 +66,7 @@ fn parse_i64(s: str) ParseNumResult = {
 };
 
 fn print_help() = {
-    c::fputs("Usage: shuf [OPTION]... [FILE]\n  or:  shuf -e [OPTION]... [ARG]...\n  or:  shuf -i LO-HI [OPTION]...\nWrite a random permutation of the input lines to standard output.\n  -e, --echo             treat each ARG as an input line\n  -i, --input-range=LO-HI  treat each number LO through HI as an input line\n  -n, --head-count=COUNT  output at most COUNT lines\n  -r, --repeat           output lines can be repeated\n  -z, --zero-terminated  line delimiter is NUL, not newline\n      --help             display this help and exit\n      --version          output version information and exit\n", c::stdout);
+    gnu_help::emit("shuf");
 };
 
 fn write_token(out: *c::FILE, content: &vec::Vec[u8], t: ShufToken, zero: bool) = {

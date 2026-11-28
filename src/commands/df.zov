@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::vec as vec;
 use <stdio.h> as c;
@@ -5,15 +6,7 @@ use <string.h> as strc;
 use <platform_filesystem.h> as platform_filesystem;
 
 fn print_help() = {
-    c::fputs("Usage: df [OPTION]... [FILE]...\n", c::stdout);
-    c::fputs("Show information about the file system on which each FILE resides.\n", c::stdout);
-    c::fputs("  -i, --inodes       list inode information instead of block usage\n", c::stdout);
-    c::fputs("  -P, --portability  use the POSIX output format\n", c::stdout);
-    c::fputs("  -T, --print-type   print file system type\n", c::stdout);
-    c::fputs("  -h, --human-readable  print sizes in powers of 1024\n", c::stdout);
-    c::fputs("  -H, --si           print sizes in powers of 1000\n", c::stdout);
-    c::fputs("      --help         display this help and exit\n", c::stdout);
-    c::fputs("      --version      output version information and exit\n", c::stdout);
+    gnu_help::emit("df");
 };
 
 fn if_u64(cond: bool, a: u64, b: u64) u64 = {

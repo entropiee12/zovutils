@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec;
@@ -71,7 +72,7 @@ fn parse_shred_passes(s: str) ParseSizeResult = {
 };
 
 fn print_help() = {
-    c::fputs("Usage: shred [OPTION]... FILE...\nOverwrite the specified FILE(s) repeatedly, in order to make it harder\nfor even very expensive hardware probing to recover the data.\n  -f, --force           change permissions to allow writing if necessary\n  -n, --iterations=N    overwrite N times instead of the default (3)\n  -s, --size=N          shred this many bytes (suffixes like K, M, G accepted)\n  -u, --remove          deallocate and remove file after overwriting\n  -v, --verbose         show progress\n  -z, --zero            add a final overwrite with zeros\n      --help            display this help and exit\n      --version         output version information and exit\n", c::stdout);
+    gnu_help::emit("shred");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

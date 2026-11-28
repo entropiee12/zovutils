@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec as vec;
@@ -14,32 +15,7 @@ type TouchTimespec = struct {
 };
 
 fn print_help() = {
-    c::fputs("Usage: touch [OPTION]... FILE...\n", c::stdout);
-    c::fputs("Update the access and modification times of each FILE to the current time.\n\n", c::stdout);
-    c::fputs("A FILE argument that does not exist is created empty, unless -c or -h\nis supplied.\n\n", c::stdout);
-    c::fputs("A FILE argument string of - is handled specially and causes touch to\nchange the times of the file associated with standard output.\n\n", c::stdout);
-    c::fputs("Mandatory arguments to long options are mandatory for short options too.\n", c::stdout);
-    c::fputs("  -a\n         change only the access time\n", c::stdout);
-    c::fputs("  -c, --no-create\n         do not create any files\n", c::stdout);
-    c::fputs("  -d, --date=STRING\n         parse STRING and use it instead of current time\n", c::stdout);
-    c::fputs("  -f\n         (ignored)\n", c::stdout);
-    c::fputs("  -h, --no-dereference\n         affect each symbolic link instead of any referenced file;\n", c::stdout);
-    c::fputs("         useful only on systems that can change the timestamps of a symlink\n", c::stdout);
-    c::fputs("  -m\n         change only the modification time\n", c::stdout);
-    c::fputs("  -r, --reference=FILE\n         use this file's times instead of current time\n", c::stdout);
-    c::fputs("  -t [[CC]YY]MMDDhhmm[.ss]\n         use specified time instead of current time,\n", c::stdout);
-    c::fputs("         with a date-time format that differs from -d's\n", c::stdout);
-    c::fputs("      --time=WORD\n         specify which time to change:\n", c::stdout);
-    c::fputs("         access time (-a): 'access', 'atime', 'use';\n", c::stdout);
-    c::fputs("         modification time (-m): 'modify', 'mtime'\n", c::stdout);
-    c::fputs("      --help\n         display this help and exit\n", c::stdout);
-    c::fputs("      --version\n         output version information and exit\n\n", c::stdout);
-    c::fputs("Report bugs to: bug-coreutils@gnu.org\n", c::stdout);
-    c::fputs("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n", c::stdout);
-    c::fputs("General help using GNU software: <https://www.gnu.org/gethelp/>\n", c::stdout);
-    c::fputs("Report any translation bugs to <https://translationproject.org/team/>\n", c::stdout);
-    c::fputs("Full documentation <https://www.gnu.org/software/coreutils/touch>\n", c::stdout);
-    c::fputs("or available locally via: info '(coreutils) touch invocation'\n", c::stdout);
+    gnu_help::emit("touch");
 };
 
 fn touch_error(operation: str, path: str, error: i32) = {

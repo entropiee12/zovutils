@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec;
@@ -64,7 +65,7 @@ fn parse_trunc_size(s: str) TruncSizeResult = {
 };
 
 fn print_help() = {
-    c::fputs("Usage: truncate OPTION... FILE...\nShrink or extend the size of each FILE to the specified size.\n  -c, --no-create        do not create files that do not exist\n  -r, --reference=RFILE  use the size of RFILE\n  -s, --size=SIZE        set or adjust the file size by SIZE bytes\n      --help             display this help and exit\n      --version          output version information and exit\n", c::stdout);
+    gnu_help::emit("truncate");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

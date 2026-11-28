@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use <stdio.h> as c;
@@ -7,32 +8,7 @@ use <unistd.h> as unistd;
 use <platform_errno.h> as platform_errno;
 
 fn print_help() = {
-    c::fputs("Usage: mktemp [OPTION]... [TEMPLATE]\n", c::stdout);
-    c::fputs("Create a temporary file or directory, safely, and print its name.\n", c::stdout);
-    c::fputs("TEMPLATE must contain at least 3 consecutive 'X's in last component.\n", c::stdout);
-    c::fputs("If TEMPLATE is not specified, use tmp.XXXXXXXXXX, and --tmpdir is implied.\n", c::stdout);
-    c::fputs("Files are created u+rw, and directories u+rwx, minus umask restrictions.\n\n", c::stdout);
-    c::fputs("  -d, --directory\n         create a directory, not a file\n", c::stdout);
-    c::fputs("  -u, --dry-run\n         do not create anything; merely print a name (unsafe)\n", c::stdout);
-    c::fputs("  -q, --quiet\n         suppress diagnostics about file/dir-creation failure\n", c::stdout);
-    c::fputs("      --suffix=SUFF\n         append SUFF to TEMPLATE; SUFF must not contain a slash.\n", c::stdout);
-    c::fputs("         This option is implied if TEMPLATE does not end in X\n", c::stdout);
-    c::fputs("  -p DIR, --tmpdir[=DIR]\n         interpret TEMPLATE relative to DIR;\n", c::stdout);
-    c::fputs("         if DIR is not specified, use $TMPDIR if set, else /tmp.\n", c::stdout);
-    c::fputs("         With this option, TEMPLATE must not be an absolute name;\n", c::stdout);
-    c::fputs("         unlike with -t, TEMPLATE may contain slashes,\n", c::stdout);
-    c::fputs("         but mktemp creates only the final component\n", c::stdout);
-    c::fputs("  -t\n         interpret TEMPLATE as a single file name component,\n", c::stdout);
-    c::fputs("         relative to a directory: $TMPDIR, if set;\n", c::stdout);
-    c::fputs("         else the directory specified via -p; else /tmp [deprecated]\n", c::stdout);
-    c::fputs("      --help\n         display this help and exit\n", c::stdout);
-    c::fputs("      --version\n         output version information and exit\n\n", c::stdout);
-    c::fputs("Report bugs to: bug-coreutils@gnu.org\n", c::stdout);
-    c::fputs("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n", c::stdout);
-    c::fputs("General help using GNU software: <https://www.gnu.org/gethelp/>\n", c::stdout);
-    c::fputs("Report any translation bugs to <https://translationproject.org/team/>\n", c::stdout);
-    c::fputs("Full documentation <https://www.gnu.org/software/coreutils/mktemp>\n", c::stdout);
-    c::fputs("or available locally via: info '(coreutils) mktemp invocation'\n", c::stdout);
+    gnu_help::emit("mktemp");
 };
 
 fn long_match(arg: str, name: str, keylen: usize) bool = {

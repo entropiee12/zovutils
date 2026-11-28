@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec as vec;
@@ -6,14 +7,7 @@ use <string.h> as strc;
 use <platform_stat.h> as platform_stat;
 
 fn print_help() = {
-    c::fputs("Usage: stat [OPTION]... FILE...\n", c::stdout);
-    c::fputs("Display file or file system status.\n", c::stdout);
-    c::fputs("  -L, --dereference     follow links\n", c::stdout);
-    c::fputs("  -c, --format=FORMAT   use the specified FORMAT instead of the default\n", c::stdout);
-    c::fputs("  --printf=FORMAT       like --format, but interpret backslash escapes and\n", c::stdout);
-    c::fputs("                          do not output a mandatory trailing newline\n", c::stdout);
-    c::fputs("      --help            display this help and exit\n", c::stdout);
-    c::fputs("      --version         output version information and exit\n", c::stdout);
+    gnu_help::emit("stat");
 };
 
 fn stat_type(mode: u32) str = {

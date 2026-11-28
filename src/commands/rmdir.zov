@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::io as io;
 use std::vec;
@@ -17,7 +18,7 @@ fn is_option_prefix(arg: str, opt: str) bool = {
 };
 
 fn print_help() = {
-    c::fputs("Usage: rmdir [OPTION]... DIRECTORY...\nRemove the DIRECTORY(ies), if they are empty.\n\n      --ignore-fail-on-non-empty\n         ignore each failure to remove a non-empty directory\n  -p, --parents\n         remove DIRECTORY and its ancestors;\n         e.g., 'rmdir -p a/b' is similar to 'rmdir a/b a'\n  -v, --verbose\n         output a diagnostic for every directory processed\n      --help\n         display this help and exit\n      --version\n         output version information and exit\n\nReport bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\nGeneral help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\nFull documentation <https://www.gnu.org/software/coreutils/rmdir>\nor available locally via: info '(coreutils) rmdir invocation'\n", c::stdout);
+    gnu_help::emit("rmdir");
 };
 
 fn remove_one(path: *i8, verbose: bool, ignore_nonempty: bool, ancestor: bool) bool = {
