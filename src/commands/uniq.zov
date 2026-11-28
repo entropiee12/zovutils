@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use <ctype.h> as ct;
 use <stdio.h> as c;
@@ -43,34 +44,7 @@ fn parse_count(value: str, out: &mut usize) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: uniq [OPTION]... [INPUT [OUTPUT]]\n");
-    io::print("Filter adjacent matching lines from INPUT (or standard input),\nwriting to OUTPUT (or standard output).\n\n");
-    io::print("With no options, matching lines are merged to the first occurrence.\n\n");
-    io::print("Mandatory arguments to long options are mandatory for short options too.\n");
-    io::print("  -c, --count\n         prefix lines by the number of occurrences\n");
-    io::print("  -d, --repeated\n         only print duplicate lines, one for each group\n");
-    io::print("  -D\n         print all duplicate lines\n");
-    io::print("      --all-repeated[=METHOD]\n         like -D, but allow separating groups with an empty line;\n         METHOD=");
-    c::fputc(123i32, c::stdout); io::print("none(default),prepend,separate"); c::fputc(125i32, c::stdout); io::print("\n");
-    io::print("  -f, --skip-fields=N\n         avoid comparing the first N fields\n");
-    io::print("      --group[=METHOD]\n         show all items, separating groups with an empty line;\n         METHOD=");
-    c::fputc(123i32, c::stdout); io::print("separate(default),prepend,append,both"); c::fputc(125i32, c::stdout); io::print("\n");
-    io::print("  -i, --ignore-case\n         ignore differences in case when comparing\n");
-    io::print("  -s, --skip-chars=N\n         avoid comparing the first N characters\n");
-    io::print("  -u, --unique\n         only print unique lines\n");
-    io::print("  -z, --zero-terminated\n         line delimiter is NUL, not newline\n");
-    io::print("  -w, --check-chars=N\n         compare no more than N characters in lines\n");
-    io::print("      --help\n         display this help and exit\n");
-    io::print("      --version\n         output version information and exit\n\n");
-    io::print("A field is a run of blanks (usually spaces and/or TABs), then non-blank\ncharacters.  Fields are skipped before chars.\n\n");
-    io::print("'uniq' does not detect repeated lines unless they are adjacent.\n");
-    io::print("You may want to sort the input first, or use 'sort -u' without 'uniq'.\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/uniq>\n");
-    io::print("or available locally via: info '(coreutils) uniq invocation'\n");
+    gnu_help::emit("uniq");
 };
 
 type UniqLine = struct {

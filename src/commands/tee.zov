@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec as vec;
 use <stdio.h> as c;
 use <string.h> as strc;
@@ -9,20 +10,7 @@ use <platform_process.h> as platform_process;
 use shared::io as stream;
 
 fn help() void = {
-    io::print("Usage: tee [OPTION]... [FILE]...\n");
-    io::print("Copy standard input to each FILE, and also to standard output.\n\n");
-    io::print("  -a, --append              append to the given FILEs, do not overwrite\n");
-    io::print("  -i, --ignore-interrupts   ignore interrupt signals\n");
-    io::print("  -p                        operate in warn-nopipe mode with pipes\n");
-    io::print("      --output-error[=MODE] set behavior on write error\n");
-    io::print("      --help                display this help and exit\n");
-    io::print("      --version             output version information and exit\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/tee>\n");
-    io::print("or available locally via: info '(coreutils) tee invocation'\n");
+    gnu_help::emit("tee");
 };
 
 fn tee_mode(value: str) i32 = {

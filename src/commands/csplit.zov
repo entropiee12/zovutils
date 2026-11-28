@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::vec as vec;
 use <stdio.h> as c;
 use <stdlib.h> as stdlib;
@@ -48,7 +49,7 @@ fn parse_ulong(s: str, out: &mut u64) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: csplit [OPTION]... FILE PATTERN...\nOutput pieces of FILE separated by PATTERN(s) to files 'xx00', 'xx01', ...,\nand output byte counts of each piece to standard output.\n\nRead standard input if FILE is -\n\nMandatory arguments to long options are mandatory for short options too.\n  -b, --suffix-format=FORMAT\n         use sprintf FORMAT instead of %02d\n  -f, --prefix=PREFIX\n         use PREFIX instead of 'xx'\n  -k, --keep-files\n         do not remove output files on errors\n      --suppress-matched\n         suppress the lines matching PATTERN\n  -n, --digits=DIGITS\n         use specified number of digits instead of 2\n  -s, --quiet, --silent\n         do not print counts of output file sizes\n  -z, --elide-empty-files\n         suppress empty output files\n      --help\n         display this help and exit\n      --version\n         output version information and exit\n\nEach PATTERN may be:\n  INTEGER            copy up to but not including specified line number\n  /REGEXP/[OFFSET]   copy up to but not including a matching line\n  %REGEXP%[OFFSET]   skip to, but not including a matching line\n  ") ; c::putchar(123); io::print("INTEGER"); c::putchar(125); io::print("          repeat the previous pattern specified number of times\n  "); c::putchar(123); c::putchar(42); c::putchar(125); io::print("                repeat the previous pattern as many times as possible\n\nA line OFFSET is an integer optionally preceded by '+' or '-'\n\nReport bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\nGeneral help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\nFull documentation <https://www.gnu.org/software/coreutils/csplit>\nor available locally via: info '(coreutils) csplit invocation'\n");
+    gnu_help::emit("csplit");
 };
 
 type CsplitLineRecord = struct {

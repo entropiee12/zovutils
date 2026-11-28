@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use std::vec as vec;
 use <stdio.h> as c;
@@ -42,18 +43,7 @@ fn width_error(value: str) void = {
 };
 
 fn help() void = {
-    io::print("Usage: fold [OPTION]... [FILE]...\nWrap input lines in each FILE, writing to standard output.\n\n");
-    io::print("With no FILE, or when FILE is -, read standard input.\n\n");
-    io::print("Mandatory arguments to long options are mandatory for short options too.\n");
-    io::print("  -b, --bytes\n         count bytes rather than columns\n");
-    io::print("  -c, --characters\n         count characters rather than columns\n");
-    io::print("  -s, --spaces\n         break after blanks, or in words greater than WIDTH\n");
-    io::print("  -w, --width=WIDTH\n         use WIDTH columns instead of 80\n");
-    io::print("      --help\n         display this help and exit\n");
-    io::print("      --version\n         output version information and exit\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/fold>\nor available locally via: info '(coreutils) fold invocation'\n");
+    gnu_help::emit("fold");
 };
 
 type FoldUnit = struct {

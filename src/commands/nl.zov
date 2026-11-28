@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use <stdio.h> as c;
 use <string.h> as strc;
@@ -43,29 +44,7 @@ fn parse_number(value: str, out: &mut usize) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: nl [OPTION]... [FILE]...\nWrite each FILE to standard output, with line numbers added.\n\n");
-    io::print("With no FILE, or when FILE is -, read standard input.\n\n");
-    io::print("Mandatory arguments to long options are mandatory for short options too.\n");
-    io::print("  -b, --body-numbering=STYLE      use STYLE for numbering body lines\n");
-    io::print("  -d, --section-delimiter=CC      use CC for logical page delimiters\n");
-    io::print("  -f, --footer-numbering=STYLE    use STYLE for numbering footer lines\n");
-    io::print("  -h, --header-numbering=STYLE    use STYLE for numbering header lines\n");
-    io::print("  -i, --line-increment=NUMBER     line number increment at each line\n");
-    io::print("  -l, --join-blank-lines=NUMBER   group of NUMBER empty lines counted as one\n");
-    io::print("  -n, --number-format=FORMAT      insert line numbers according to FORMAT\n");
-    io::print("  -p, --no-renumber               do not reset line numbers for each section\n");
-    io::print("  -s, --number-separator=STRING   add STRING after (possible) line number\n");
-    io::print("  -v, --starting-line-number=NUMBER  first line number for each section\n");
-    io::print("  -w, --number-width=NUMBER       use NUMBER columns for line numbers\n");
-    io::print("      --help\n         display this help and exit\n");
-    io::print("      --version\n         output version information and exit\n\n");
-    io::print("Default options are: -bt -d'\\:' -fn -hn -i1 -l1 -n'rn' -s<TAB> -v1 -w6\n\n");
-    io::print("CC are two delimiter characters used to construct logical page delimiters;\na missing second character implies ':'.  As a GNU extension one can specify\nmore than two characters, and also specifying the empty string (-d '')\ndisables section matching.\n\n");
-    io::print("STYLE is one of:\n\n  a      number all lines\n  t      number only nonempty lines\n  n      number no lines\n  pBRE   number only lines that contain a match for the basic regular\n         expression, BRE\n\n");
-    io::print("FORMAT is one of:\n\n  ln     left justified, no leading zeros\n  rn     right justified, no leading zeros\n  rz     right justified, leading zeros\n\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/nl>\nor available locally via: info '(coreutils) nl invocation'\n");
+    gnu_help::emit("nl");
 };
 
 type NlLine = struct {

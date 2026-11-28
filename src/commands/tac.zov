@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use std::vec as vec;
 use <stdio.h> as c;
@@ -18,16 +19,7 @@ fn prefix(arg: str, option: str) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: tac [OPTION]... [FILE]...\nWrite each FILE to standard output, last line first.\n\nWith no FILE, or when FILE is -, read standard input.\n\nMandatory arguments to long options are mandatory for short options too.\n");
-    io::print("  -b, --before             attach the separator before instead of after\n");
-    io::print("  -r, --regex              interpret the separator as a regular expression\n");
-    io::print("  -s, --separator=STRING   use STRING as the separator instead of newline\n");
-    io::print("      --help\n         display this help and exit\n");
-    io::print("      --version\n         output version information and exit\n\n");
-    io::print("Non-seekable input is buffered to $TMPDIR, defaulting to /tmp.\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/tac>\nor available locally via: info '(coreutils) tac invocation'\n");
+    gnu_help::emit("tac");
 };
 
 type Span = struct {

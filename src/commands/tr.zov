@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use <stdio.h> as c;
 use <platform_locale.h> as platform_locale;
 use shared::io as stream;
@@ -16,34 +17,7 @@ fn is_prefix(value: str, full: str) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: tr [OPTION]... STRING1 [STRING2]\n");
-    io::print("Translate, squeeze, and/or delete characters from standard input,\nwriting to standard output.  STRING1 and STRING2 specify arrays of\ncharacters ARRAY1 and ARRAY2 that control the action.\n\n");
-    io::print("  -c, -C, --complement\n         use the complement of ARRAY1\n");
-    io::print("  -d, --delete\n         delete characters in ARRAY1, do not translate\n");
-    io::print("  -s, --squeeze-repeats\n         replace each sequence of a repeated character\n         that is listed in the last specified ARRAY,\n         with a single occurrence of that character\n");
-    io::print("  -t, --truncate-set1\n         first truncate ARRAY1 to length of ARRAY2\n");
-    io::print("      --help\n         display this help and exit\n");
-    io::print("      --version\n         output version information and exit\n\n");
-    io::print("ARRAYs are specified as strings of characters.  Most represent themselves.\nInterpreted sequences are:\n\n");
-    io::print("  \\NNN            character with octal value NNN (1 to 3 octal digits)\n");
-    io::print("  \\\\              backslash\n");
-    io::print("  \\a              audible BEL\n  \\b              backspace\n  \\f              form feed\n");
-    io::print("  \\n              new line\n  \\r              return\n  \\t              horizontal tab\n  \\v              vertical tab\n");
-    io::print("  CHAR1-CHAR2     all characters from CHAR1 to CHAR2 in ascending order\n");
-    io::print("  [CHAR*]         in ARRAY2, copies of CHAR until length of ARRAY1\n");
-    io::print("  [CHAR*REPEAT]   REPEAT copies of CHAR, REPEAT octal if starting with 0\n");
-    io::print("  [:alnum:]       all letters and digits\n  [:alpha:]       all letters\n  [:blank:]       all horizontal whitespace\n");
-    io::print("  [:cntrl:]       all control characters\n  [:digit:]       all digits\n  [:graph:]       all printable characters, not including space\n");
-    io::print("  [:lower:]       all lower case letters\n  [:print:]       all printable characters, including space\n  [:punct:]       all punctuation characters\n");
-    io::print("  [:space:]       all horizontal or vertical whitespace\n  [:upper:]       all upper case letters\n  [:xdigit:]      all hexadecimal digits\n");
-    io::print("  [=CHAR=]        all characters which are equivalent to CHAR\n\n");
-    io::print("Translation occurs if -d is not given and both STRING1 and STRING2 appear.\n-t is only significant when translating.  ARRAY2 is extended to length of\nARRAY1 by repeating its last character as necessary.  Excess characters\nof ARRAY2 are ignored.  Character classes expand in unspecified order;\nwhile translating, '[:lower:]' and '[:upper:]' may be used in pairs to\nspecify case conversion.  Squeezing occurs after translation or deletion.\nArguments like '[...]' should be quoted, to avoid potential shell globbing.\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/tr>\n");
-    io::print("or available locally via: info '(coreutils) tr invocation'\n");
+    gnu_help::emit("tr");
 };
 
 type TrSet = struct {

@@ -1,5 +1,6 @@
 use std::env;
 use std::io;
+use shared::help as gnu_help;
 use std::vec as vec;
 use std::mem as mem;
 use <stdio.h> as c;
@@ -342,35 +343,7 @@ fn ambiguous_total(value: str) void = {
 };
 
 fn help() void = {
-    io::print("Usage: wc [OPTION]... [FILE]...\n");
-    io::print("  or:  wc [OPTION]... --files0-from=F\n");
-    io::print("Print newline, word, and byte counts for each FILE, and a total line if\n");
-    io::print("more than one FILE is specified.  A word is a nonempty sequence of non white\n");
-    io::print("space delimited by white space characters or by start or end of input.\n\n");
-    io::print("With no FILE, or when FILE is -, read standard input.\n\n");
-    io::print("The options below may be used to select which counts are printed, always in\n");
-    io::print("the following order: newline, word, character, byte, maximum line length.\n");
-    io::print("  -c, --bytes\n         print the byte counts\n");
-    io::print("  -m, --chars\n         print the character counts\n");
-    io::print("  -l, --lines\n         print the newline counts\n");
-    io::print("      --debug\n         indicate what line count acceleration is used\n");
-    io::print("      --files0-from=F\n");
-    io::print("         read input from the files specified by\n");
-    io::print("         NUL-terminated names in file F;\n");
-    io::print("         If F is -, read names from standard input\n");
-    io::print("  -L, --max-line-length\n         print the maximum display width\n");
-    io::print("  -w, --words\n         print the word counts\n");
-    io::print("      --total=WHEN\n");
-    io::print("         when to print a line with total counts;\n");
-    io::print("         WHEN can be: auto, always, only, never\n");
-    io::print("      --help\n         display this help and exit\n");
-    io::print("      --version\n         output version information and exit\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/wc>\n");
-    io::print("or available locally via: info '(coreutils) wc invocation'\n");
+    gnu_help::emit("wc");
 };
 
 export fn run(start: usize, argc: usize) i32 = {

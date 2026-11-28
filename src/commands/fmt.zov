@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use <stdio.h> as c;
 use <string.h> as strc;
@@ -38,22 +39,7 @@ fn decimal(value: str) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: fmt [-WIDTH] [OPTION]... [FILE]...\nReformat each paragraph in the FILE(s), writing to standard output.\n");
-    io::print("The option -WIDTH is an abbreviated form of --width=DIGITS.\n\n");
-    io::print("With no FILE, or when FILE is -, read standard input.\n\n");
-    io::print("Mandatory arguments to long options are mandatory for short options too.\n");
-    io::print("  -c, --crown-margin\n         preserve indentation of first two lines\n");
-    io::print("  -p, --prefix=STRING\n         reformat only lines beginning with STRING,\n         reattaching the prefix to reformatted lines\n");
-    io::print("  -s, --split-only\n         split long lines, but do not refill\n");
-    io::print("  -t, --tagged-paragraph\n         indentation of first line different from second\n");
-    io::print("  -u, --uniform-spacing\n         one space between words, two after sentences\n");
-    io::print("  -w, --width=WIDTH\n         maximum line width (default of 75 columns)\n");
-    io::print("  -g, --goal=WIDTH\n         goal width (default of 93% of width)\n");
-    io::print("      --help\n         display this help and exit\n");
-    io::print("      --version\n         output version information and exit\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\nGNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\nReport any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/fmt>\nor available locally via: info '(coreutils) fmt invocation'\n");
+    gnu_help::emit("fmt");
 };
 
 type FmtLine = struct {

@@ -1,5 +1,6 @@
 use std::env as args;
 use std::io;
+use shared::help as gnu_help;
 use std::mem as mem;
 use std::vec as vec;
 use <stdio.h> as c;
@@ -25,34 +26,7 @@ fn is_prefix(value: str, full: str) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: cut OPTION... [FILE]...\n");
-    io::print("Print selected parts of lines from each FILE to standard output.\n\n");
-    io::print("With no FILE, or when FILE is -, read standard input.\n\n");
-    io::print("Mandatory arguments to long options are mandatory for short options too.\n");
-    io::print("  -b, --bytes=LIST\n         select only these byte positions\n");
-    io::print("  -c, --characters=LIST\n         select only these character positions\n");
-    io::print("      --complement\n         complement the set of selected bytes, characters or fields\n");
-    io::print("  -d, --delimiter=DELIM\n         use DELIM instead of TAB for field delimiter\n");
-    io::print("  -f, --fields=LIST\n         select only these fields;  also print any line that contains\n         no delimiter character, unless the -s option is specified\n");
-    io::print("  -F LIST\n         like -f, but also implies -w and -O ' '\n");
-    io::print("  -n, --no-partial\n         with -b, don't output partial multi-byte characters\n");
-    io::print("  -O, --output-delimiter=STRING\n         use STRING as the output delimiter;\n         the default is to use the input delimiter\n");
-    io::print("  -s, --only-delimited\n         do not print lines not containing delimiters\n");
-    io::print("  -w, --whitespace-delimited[=trimmed]\n         use a run of blank characters as the field delimiter;\n         with 'trimmed', ignore leading and trailing blanks\n");
-    io::print("  -z, --zero-terminated\n         line delimiter is NUL, not newline\n");
-    io::print("      --help\n         display this help and exit\n");
-    io::print("      --version\n         output version information and exit\n\n");
-    io::print("Use one, and only one of -b, -c, -f or -F.  Each LIST is made up of one\nrange, or many ranges separated by commas.  Selected input is written\nin the same order that it is read, and is written exactly once.\nEach range is one of:\n\n");
-    io::print("  N     N'th byte, character or field, counted from 1\n");
-    io::print("  N-    from N'th byte, character or field, to end of line\n");
-    io::print("  N-M   from N'th to M'th (included) byte, character or field\n");
-    io::print("  -M    from first to M'th (included) byte, character or field\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/cut>\n");
-    io::print("or available locally via: info '(coreutils) cut invocation'\n");
+    gnu_help::emit("cut");
 };
 
 type Range = struct {

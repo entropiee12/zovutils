@@ -1,3 +1,4 @@
+use shared::help as gnu_help;
 use std::env as args;
 use std::vec as vec;
 use <stdio.h> as c;
@@ -5,13 +6,7 @@ use <string.h> as strc;
 use <platform_errno.h> as platform_errno;
 
 fn print_help() = {
-    c::fputs("Usage: pr [OPTION]... [FILE]...\n", c::stdout);
-    c::fputs("Paginate or columnate FILE(s) for printing.\n", c::stdout);
-    c::fputs("  -t             omit page headers and trailers\n", c::stdout);
-    c::fputs("  -T             omit page headers and trailers, omit form feeds\n", c::stdout);
-    c::fputs("  -l PAGE_LENGTH set the page length\n", c::stdout);
-    c::fputs("      --help     display this help and exit\n", c::stdout);
-    c::fputs("      --version  output version information and exit\n", c::stdout);
+    gnu_help::emit("pr");
 };
 
 export fn run(start: usize, argc: usize) i32 = {
