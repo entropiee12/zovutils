@@ -1,5 +1,6 @@
 use std::env;
 use std::io;
+use shared::help as gnu_help;
 use std::vec as vec;
 use <stdio.h> as c;
 use <platform_env.h> as platform_env;
@@ -59,37 +60,7 @@ fn longambiguity(arg: str) bool = {
 };
 
 fn help() void = {
-    io::print("Usage: head [OPTION]... [FILE]...\n");
-    io::print("Print the first 10 lines of each FILE to standard output.\n");
-    io::print("With more than one FILE, precede each with a header giving the file name.\n\n");
-    io::print("With no FILE, or when FILE is -, read standard input.\n\n");
-    io::print("Mandatory arguments to long options are mandatory for short options too.\n");
-    io::print("  -c, --bytes=[-]NUM\n");
-    io::print("         print the first NUM bytes of each file;\n");
-    io::print("         with the leading '-', print all but the last NUM bytes of each file\n");
-    io::print("  -n, --lines=[-]NUM\n");
-    io::print("         print the first NUM lines instead of the first 10;\n");
-    io::print("         with the leading '-', print all but the last NUM lines of each file\n");
-    io::print("  -q, --quiet, --silent\n");
-    io::print("         never print headers giving file names\n");
-    io::print("  -v, --verbose\n");
-    io::print("         always print headers giving file names\n");
-    io::print("  -z, --zero-terminated\n");
-    io::print("         line delimiter is NUL, not newline\n");
-    io::print("      --help\n");
-    io::print("         display this help and exit\n");
-    io::print("      --version\n");
-    io::print("         output version information and exit\n\n");
-    io::print("NUM may have a multiplier suffix:\n");
-    io::print("b 512, kB 1000, K 1024, MB 1000*1000, M 1024*1024,\n");
-    io::print("GB 1000*1000*1000, G 1024*1024*1024, and so on for T, P, E, Z, Y, R, Q.\n");
-    io::print("Binary prefixes can be used, too: KiB=K, MiB=M, and so on.\n\n");
-    io::print("Report bugs to: bug-coreutils@gnu.org\n");
-    io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
-    io::print("General help using GNU software: <https://www.gnu.org/gethelp/>\n");
-    io::print("Report any translation bugs to <https://translationproject.org/team/>\n");
-    io::print("Full documentation <https://www.gnu.org/software/coreutils/head>\n");
-    io::print("or available locally via: info '(coreutils) head invocation'\n");
+    gnu_help::emit("head");
 };
 
 fn copyhead(fp: *c::FILE, count: usize, bytes: bool, delim: u8, input_limit: i64,
@@ -381,7 +352,9 @@ export fn run(start: usize, argc: usize) i32 = {
             if (printed) { io::println(""); };
             let mut label: str = path;
             if (path == "-") { label = "standard input"; };
-            c::fprintf(c::stdout, "==> %s <==\n", label);
+            c::fputs("==> ", c::stdout);
+            stream::printquoted(c::stdout, label, false);
+            c::fputs(" <==\n", c::stdout);
             printed = true;
         };
         let mut input_limit: i64 = -1i64;
