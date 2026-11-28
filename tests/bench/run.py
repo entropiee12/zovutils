@@ -17,7 +17,7 @@ def default_gnu_dir() -> Path:
     env_dir = os.environ.get("GNU_COREUTILS_DIR")
     if env_dir and Path(env_dir).is_dir():
         return Path(env_dir)
-    for candidate in ("/tmp/zovutils-coreutils-9.11/bin", "/usr/bin"):
+    for candidate in ("/tmp/zovutils-coreutils-9.12/bin", "/usr/bin"):
         p = Path(candidate)
         if (p / "cat").is_file():
             return p
@@ -170,7 +170,7 @@ def main() -> int:
         ]
 
         results = []
-        print(f"\n{'Benchmark':<35} {'GNU 9.11':<12} {'Zovutils':<12} {'Ratio (Zov/GNU)':<15} {'Throughput (Zov)':<18}")
+        print(f"\n{'Benchmark':<35} {'GNU 9.12':<12} {'Zovutils':<12} {'Ratio (Zov/GNU)':<15} {'Throughput (Zov)':<18}")
         print("-" * 95)
 
         for name, zov_cmd, gnu_cmd, stdin_f, shell_tmpl, mb_size in benchmarks:

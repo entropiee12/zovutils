@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: abit-foggy/zov
-          ref: zovc-0.10.0
+          ref: 36d354d8d0203da4e41b80827df18610e2016285
           path: zov
           submodules: recursive
 
@@ -54,26 +54,32 @@ jobs:
       - name: Build Zov compiler
         run: make -C zov zovc
 
-      - name: Build GNU Coreutils 9.11 oracle
+      - name: Install Linux GNU oracle dependencies
+        if: matrix.platform == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y libselinux1-dev
+
+      - name: Build GNU Coreutils 9.12 oracle
         env:
           PREFIX: ${{ runner.temp }}/gnu-coreutils
         run: |
           curl --fail --location --silent --show-error \
-            https://ftp.gnu.org/gnu/coreutils/coreutils-9.11.tar.xz \
-            --output "$RUNNER_TEMP/coreutils-9.11.tar.xz"
-          python3 - "$RUNNER_TEMP/coreutils-9.11.tar.xz" <<'PY'
+            https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz \
+            --output "$RUNNER_TEMP/coreutils-9.12.tar.xz"
+          python3 - "$RUNNER_TEMP/coreutils-9.12.tar.xz" <<'PY'
           import hashlib
           import pathlib
           import sys
 
           path = pathlib.Path(sys.argv[1])
-          expected = "394024eda0a5955217ceda9cd1201e65dc8fa3aa29c2951135a49521d57c3cc3"
+          expected = "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
           actual = hashlib.sha256(path.read_bytes()).hexdigest()
           if actual != expected:
               raise SystemExit(f"GNU Coreutils archive checksum mismatch: {actual}")
           PY
-          tar -xJf "$RUNNER_TEMP/coreutils-9.11.tar.xz" -C "$RUNNER_TEMP"
-          cd "$RUNNER_TEMP/coreutils-9.11"
+          tar -xJf "$RUNNER_TEMP/coreutils-9.12.tar.xz" -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/coreutils-9.12"
           ./configure --disable-nls --prefix="$PREFIX"
           make -j2
           make install
@@ -96,6 +102,11 @@ jobs:
     name: Linux privileged filesystem parity
     runs-on: ubuntu-24.04
     steps:
+      - name: Install GNU oracle dependencies
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y libselinux1-dev
+
       - name: Check out Zovutils
         uses: actions/checkout@v7.0.1
 
@@ -103,33 +114,33 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: abit-foggy/zov
-          ref: zovc-0.10.0
+          ref: 36d354d8d0203da4e41b80827df18610e2016285
           path: zov
           submodules: recursive
 
       - name: Build Zov compiler
         run: make -C zov zovc
 
-      - name: Build GNU Coreutils 9.11 oracle
+      - name: Build GNU Coreutils 9.12 oracle
         env:
           PREFIX: ${{ runner.temp }}/gnu-coreutils
         run: |
           curl --fail --location --silent --show-error \
-            https://ftp.gnu.org/gnu/coreutils/coreutils-9.11.tar.xz \
-            --output "$RUNNER_TEMP/coreutils-9.11.tar.xz"
-          python3 - "$RUNNER_TEMP/coreutils-9.11.tar.xz" <<'PY'
+            https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz \
+            --output "$RUNNER_TEMP/coreutils-9.12.tar.xz"
+          python3 - "$RUNNER_TEMP/coreutils-9.12.tar.xz" <<'PY'
           import hashlib
           import pathlib
           import sys
 
           path = pathlib.Path(sys.argv[1])
-          expected = "394024eda0a5955217ceda9cd1201e65dc8fa3aa29c2951135a49521d57c3cc3"
+          expected = "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
           actual = hashlib.sha256(path.read_bytes()).hexdigest()
           if actual != expected:
               raise SystemExit(f"GNU Coreutils archive checksum mismatch: {actual}")
           PY
-          tar -xJf "$RUNNER_TEMP/coreutils-9.11.tar.xz" -C "$RUNNER_TEMP"
-          cd "$RUNNER_TEMP/coreutils-9.11"
+          tar -xJf "$RUNNER_TEMP/coreutils-9.12.tar.xz" -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/coreutils-9.12"
           ./configure --disable-nls --prefix="$PREFIX"
           make -j2
           make install
