@@ -133,7 +133,7 @@ for test scope, platform behavior, and coverage status.
 
 ## Build and run
 
-Use a compiler revision that satisfies `zov.toml` (currently `zovc >= 0.11.0`), then run:
+Use a compiler revision that satisfies `zov.toml` (currently `zovc >= 0.11.0`). The Zov 0.9.0 release does not meet that requirement; align the manifest and verify compatibility before changing this pin. Then run:
 
 ```sh
 zovc check
@@ -211,4 +211,4 @@ python3 tests/bench/run.py --quick
 
 ## AI usage and authorship
 
-The human maintainer defines the project's direction and reviews changes with a chatbot or coding agent. Agents implement substantial portions of the utilities, parity tests, documentation, and other repository work under human direction and review. This does not imply audited GNU compatibility or production readiness. [See the Zov documentation](https://entropiee12.github.io/zov-docs/about/ai-usage/).
+The human maintainer defines the project's direction and reviews changes with a chatbot or coding agent. Agents implement substantial portions of the utilities, parity tests, documentation, and other repository work under human direction and review. Human review does not establish audited GNU compatibility or production readiness.
