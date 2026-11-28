@@ -1,6 +1,6 @@
 # zovutils
 
-[![Parity CI](https://github.com/abit-foggy/zovutils/actions/workflows/parity.yml/badge.svg?branch=master)](https://github.com/abit-foggy/zovutils/actions/workflows/parity.yml)
+[![Parity CI](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml/badge.svg?branch=master)](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml)
 ![Version 0.12.0](https://img.shields.io/badge/version-0.12.0-blue)
 ![Alpha](https://img.shields.io/badge/status-alpha-orange)
 ![GNU Coreutils target 9.11](https://img.shields.io/badge/target-GNU%20Coreutils%209.11-lightgrey)
@@ -133,7 +133,7 @@ for test scope, platform behavior, and coverage status.
 
 ## Build and run
 
-Install Zov 0.12.0, then run:
+Use a compiler revision that satisfies `zov.toml` (currently `zovc >= 0.11.0`). The Zov 0.9.0 release does not meet that requirement; align the manifest and verify compatibility before changing this pin. Then run:
 
 ```sh
 zovc check
@@ -208,3 +208,7 @@ python3 tests/bench/run.py --quick
 `zovutils` follows semantic versioning within the `0.x` series:
 - **`0.X.0` (Minor updates)**: Marks major feature additions, new tool implementations, major platform compatibility milestones (e.g., native Windows support), benchmark test suites, or architecture overhauls.
 - **`0.X.Y` (Patch updates)**: Marks bug fixes, GNU parity adjustments, performance optimizations, documentation improvements, and maintenance releases.
+
+## AI usage and authorship
+
+The human maintainer defines the project's direction and reviews changes with a chatbot or coding agent. Agents implement substantial portions of the utilities, parity tests, documentation, and other repository work under human direction and review. Human review does not establish audited GNU compatibility or production readiness.
