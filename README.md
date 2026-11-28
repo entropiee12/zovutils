@@ -3,11 +3,11 @@
 [![Parity CI](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml/badge.svg?branch=master)](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml)
 ![Version 0.12.0](https://img.shields.io/badge/version-0.12.0-blue)
 ![Alpha](https://img.shields.io/badge/status-alpha-orange)
-![GNU Coreutils target 9.11](https://img.shields.io/badge/target-GNU%20Coreutils%209.11-lightgrey)
+![GNU Coreutils target 9.12](https://img.shields.io/badge/target-GNU%20Coreutils%209.12-lightgrey)
 ![Zov 0.12.0](https://img.shields.io/badge/language-Zov%200.12.0-6f42c1)
 
 `zovutils` is a multicall command-line utilities project written in Zov. It
-targets GNU Coreutils 9.11 behavior and compiles through Zov to C99, then to a
+targets GNU Coreutils 9.12 behavior and compiles through Zov to C99, then to a
 native executable with libtcc. Native Windows support is baselined against
 Microsoft's official Windows coreutils distribution ([`microsoft/coreutils`](https://github.com/microsoft/coreutils)).
 
@@ -156,28 +156,34 @@ Run the unit and GNU parity suites with:
 
 ```sh
 make unit
-GNU_COREUTILS_DIR=/path/to/gnu-coreutils-9.11/bin make parity
+GNU_COREUTILS_DIR=/path/to/gnu-coreutils-9.12/bin make parity
 ```
 
-Or run both with `make test`. The parity runner requires GNU Coreutils 9.11,
-sets `LC_ALL=C` and `TZ=UTC0` for base cases, and compares stdout, stderr, and
+Or run both with `make test`. The parity runner requires GNU Coreutils 9.12,
+sets `LC_ALL=C`, `TZ=UTC0`, `COLUMNS=80`, and `LINES=24` for base cases, and compares stdout, stderr, and
 exit status byte-for-byte. Locale-sensitive `wc` and diagnostic cases also run
 under an installed UTF-8 locale.
 
 On Linux with Clang, run the sanitizer parity suite with:
 
 ```sh
-GNU_COREUTILS_DIR=/path/to/gnu-coreutils-9.11/bin make asan-parity
+GNU_COREUTILS_DIR=/path/to/gnu-coreutils-9.12/bin make asan-parity
 ```
 
 Command cases live in separate Python scripts under `tests/parity/`; shared
-fixtures and comparison helpers live beside them. CI builds GNU Coreutils 9.11
-from its checksum-verified release archive and runs the same checks across the
-supported platform matrix.
+fixtures and comparison helpers live beside them. On Linux, `help_util` checks
+all 104 executable names through multicall and symlink dispatch. The shared
+help implementations in `src/shared/help.zov` are generated from the pinned GNU
+oracle's canonical C-locale output. Regenerate them with
+`python3 scripts/generate_help.py --gnu-dir /path/to/gnu-coreutils-9.12/bin`,
+or append `--check` to verify the checked-in file without rewriting it.
+
+CI builds GNU Coreutils 9.12 from its checksum-verified release archive and
+runs the same checks across the supported platform matrix.
 
 ## Benchmarks
 
-Run high-throughput streaming and latency benchmarks against GNU Coreutils 9.11:
+Run high-throughput streaming and latency benchmarks against GNU Coreutils 9.12:
 
 ```sh
 make bench
@@ -201,7 +207,7 @@ python3 tests/bench/run.py --quick
 4. **Data and system utilities:** checksums, encoding, numeric conversion,
    date and time, identity, environment, and host information.
 5. **Specialized utilities:** device and terminal tools, buffering,
-   privilege-sensitive commands, and the remaining GNU 9.11 utilities.
+   privilege-sensitive commands, and the remaining GNU 9.12 utilities.
 
 ## Versioning Policy
 

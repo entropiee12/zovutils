@@ -1,10 +1,10 @@
-# GNU Coreutils 9.11 Compatibility Inventory
+# GNU Coreutils 9.12 Compatibility Inventory
 
 Target inventory: 104 executable names (`[` is an alias).
 
-Options are collected from each pinned GNU 9.11 executable’s `--help` output. All 104 utilities are fully implemented in native Zov with zero C backend shims. All 17,759 tests pass with byte-for-byte GNU Coreutils 9.11 oracle parity and clean AddressSanitizer/UndefinedBehaviorSanitizer memory safety.
+Options are collected from each pinned GNU 9.12 executable’s `--help` output. All 104 utilities are fully implemented in native Zov with zero C backend shims. The Linux parity suite passes 17,967 cases with byte-for-byte GNU Coreutils 9.12 oracle parity and clean AddressSanitizer/UndefinedBehaviorSanitizer memory safety.
 
-| Utility | GNU 9.11 option surface | Parity suite (current cases) | Status |
+| Utility | GNU 9.12 option surface | Parity suite (current cases) | Status |
 |---|---|---|---|
 | `[` | No GNU options (operand-driven) | `test_util.py (44)` | Verified native Zov |
 | `b2sum` | `-b`, `--binary`, `-c`, `--check`, `-l`, `--length=BITS`, `--tag`, `-t`, `--text`, `-z`, `--zero`, `--ignore-missing`, `--quiet`, `--status`, `--strict`, `-w`, `--warn` | `b2sum_util.py (23)` | Verified native Zov |
