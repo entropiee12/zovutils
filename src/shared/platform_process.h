@@ -10,6 +10,7 @@
 #include <limits.h>
 #include <time.h>
 #include <fcntl.h>
+#include "platform_quote.h"
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -136,10 +137,23 @@ static inline int zov_env_print(int zero) {
     if (environ == NULL) {
         return 0;
     }
+    const char *quoting_style = getenv("QUOTING_STYLE");
+    int quote_output = !zero && (quoting_style == NULL || strcmp(quoting_style, "literal") != 0);
     for (char **entry = environ; *entry != NULL; ++entry) {
         size_t length = strlen(*entry);
-        if (fwrite(*entry, 1, length, stdout) != length ||
-            fputc(zero ? '\0' : '\n', stdout) == EOF) {
+        if (quote_output) {
+            const char *equal = strchr(*entry, '=');
+            size_t name_length = equal == NULL ? length : (size_t)(equal - *entry);
+            zov_quote_shell_mem(stdout, *entry, name_length, 0);
+            if (equal != NULL) {
+                fputc('=', stdout);
+                size_t value_length = length - name_length - 1;
+                if (value_length > 0) zov_quote_shell_mem(stdout, equal + 1, value_length, 0);
+            }
+        } else if (fwrite(*entry, 1, length, stdout) != length) {
+            return -1;
+        }
+        if (fputc(zero ? '\0' : '\n', stdout) == EOF) {
             return -1;
         }
     }

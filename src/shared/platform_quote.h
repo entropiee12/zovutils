@@ -33,9 +33,20 @@ static inline void zov_quote_shell_segment(FILE *stream, const char *text, size_
     fputc('\'', stream);
 }
 
-static inline void zov_quote_shell(FILE *stream, const char *text) {
-    size_t length = 0;
-    while (text[length] != '\0') ++length;
+static inline int zov_quote_shell_required(const char *text, size_t length) {
+    for (size_t i = 0; i < length; ++i) {
+        unsigned char c = (unsigned char)text[i];
+        if (c < 32 || c >= 127 || c == '\'' || c == '\\' || c == ' ' ||
+            (zov_quote_shell_meta(c) && c != ':')) return 1;
+    }
+    return 0;
+}
+
+static inline void zov_quote_shell_mem(FILE *stream, const char *text, size_t length, int force) {
+    if (!force && !zov_quote_shell_required(text, length)) {
+        fwrite(text, 1, length, stream);
+        return;
+    }
     size_t i = 0;
     while (i < length) {
         if ((unsigned char)text[i] >= 32 && (unsigned char)text[i] < 127) {
@@ -58,6 +69,12 @@ static inline void zov_quote_shell(FILE *stream, const char *text) {
         }
         fputc('\'', stream);
     }
+}
+
+static inline void zov_quote_shell(FILE *stream, const char *text) {
+    size_t length = 0;
+    while (text[length] != '\0') ++length;
+    zov_quote_shell_mem(stream, text, length, 1);
 }
 
 #endif
