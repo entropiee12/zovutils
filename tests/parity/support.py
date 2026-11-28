@@ -34,7 +34,14 @@ class Suite:
         self.env = os.environ.copy()
         for variable in ("POSIXLY_CORRECT", "QUOTING_STYLE"):
             self.env.pop(variable, None)
-        self.env.update({"LC_ALL": "C", "LANG": "C", "TZ": "UTC0", "TERM": "dumb"})
+        self.env.update({
+            "LC_ALL": "C",
+            "LANG": "C",
+            "TZ": "UTC0",
+            "TERM": "dumb",
+            "COLUMNS": "80",
+            "LINES": "24",
+        })
         self.count = 0
 
     def close(self) -> None:
@@ -491,5 +498,5 @@ def require_executables(suite: Suite) -> None:
         if not candidate.is_file() or not os.access(candidate, os.X_OK):
             raise ParityFailure(f"missing GNU utility: {candidate}")
     version = suite.oracle_version()
-    if "GNU coreutils) 9.11" not in version:
-        raise ParityFailure(f"expected GNU Coreutils 9.11, found: {version}")
+    if "GNU coreutils) 9.12" not in version:
+        raise ParityFailure(f"expected GNU Coreutils 9.12, found: {version}")
