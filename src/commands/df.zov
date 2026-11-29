@@ -207,7 +207,6 @@ export fn run(start: usize, argc: usize) i32 = {
     let mut inode_used_width: i32 = 5i32;
     let mut inode_free_width: i32 = 5i32;
     let mut source_width: i32 = 14i32;
-    if (human && !print_type) { source_width = 15i32; };
     let mut type_width: i32 = 4i32;
     let mut blocks_width: i32 = 9i32;
     let mut block_used_width: i32 = 6i32;
@@ -283,6 +282,8 @@ export fn run(start: usize, argc: usize) i32 = {
             };
         };
     };
+
+    if (human && !inodes && !print_type) { source_width += 1i32; };
 
     if (inodes) {
         c::printf("%-*s %*s %*s %*s %4s%% %s\n", source_width, "Filesystem", inode_total_width, "Inodes", inode_used_width, "IUsed", inode_free_width, "IFree", "IUse", "Mounted on");
