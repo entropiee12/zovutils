@@ -54,6 +54,16 @@ static inline void zov_od_double_text(double value, char *out, size_t cap) {
     snprintf(out, cap, "%.17g", value);
 }
 
+static inline size_t zov_od_long_double_size(void) {
+    return sizeof(long double);
+}
+
+/* Width of the signed scientific notation field, including room for the
+   maximum decimal precision and a four-digit exponent. */
+static inline size_t zov_od_long_double_width(void) {
+    return LDBL_DIG + 11;
+}
+
 static inline void zov_od_long_double_text(long double value, char *out, size_t cap) {
     int max_precision = LDBL_DIG + 3;
     if (max_precision > 36) max_precision = 36;
