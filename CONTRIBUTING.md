@@ -6,7 +6,7 @@ Read the [README](README.md) for setup and repository-specific commands. Create 
 
 Run `make unit`. For command behavior changes, run the applicable parity checks described in the README and identify the oracle version and platform.
 
-Before opening or updating a pull request, run `python3 /path/to/zov/pr_ready.py` from a Zov compiler checkout. Use this repository’s pinned compiler for its own checks. If the pin predates the shared script, run the script on the current compiler checkout and record both revisions.
+With this repository cloned beside `zov`, run `cd ../zov && python3 ./pr_ready.py` from this repository’s root before opening or updating a pull request. Use this repository’s pinned compiler for its own checks. If the pin predates the shared script, run the script from the current compiler checkout and record both revisions.
 
 ## Pull request standard
 
