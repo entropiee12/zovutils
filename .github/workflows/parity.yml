@@ -36,7 +36,7 @@ jobs:
       - name: Check out Zov compiler
         uses: actions/checkout@v7.0.1
         with:
-          repository: abit-foggy/zov
+          repository: entropiee12/zov
           ref: 36d354d8d0203da4e41b80827df18610e2016285
           path: zov
           submodules: recursive
@@ -113,7 +113,7 @@ jobs:
       - name: Check out Zov compiler
         uses: actions/checkout@v7.0.1
         with:
-          repository: abit-foggy/zov
+          repository: entropiee12/zov
           ref: 36d354d8d0203da4e41b80827df18610e2016285
           path: zov
           submodules: recursive
