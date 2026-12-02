@@ -6,6 +6,7 @@ use <stdlib.h> as stdlib;
 use <string.h> as strc;
 use <unistd.h> as unistd;
 use <platform_errno.h> as platform_errno;
+use <platform_mktemp.h> as platform_mktemp;
 
 fn print_help() = {
     gnu_help::emit("mktemp");
@@ -343,8 +344,7 @@ export fn run(start: usize, argc: usize) i32 = {
     };
 
     if (directory) {
-        let res: nullable *i8 = stdlib::mkdtemp((&work_buf[0usize]) as *i8);
-        if (res == null) {
+        if (platform_mktemp::zov_make_temp_directory((&work_buf[0usize]) as *i8) == 0i32) {
             if (!quiet) {
                 c::fprintf(c::stderr, "mktemp: failed to create directory '%s': %s\n", templ.data as *i8, strc::strerror(platform_errno::zov_errno_value()));
             };
