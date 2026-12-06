@@ -1,6 +1,6 @@
 # zovutils
 
-[![Parity CI](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml/badge.svg?branch=master)](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml)
+[![Parity CI](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml/badge.svg)](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml)
 ![Version 0.12.0](https://img.shields.io/badge/version-0.12.0-blue)
 ![Alpha](https://img.shields.io/badge/status-alpha-orange)
 ![GNU Coreutils target 9.12](https://img.shields.io/badge/target-GNU%20Coreutils%209.12-lightgrey)
