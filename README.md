@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://zov-lang.pages.dev/about/brand/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-64.png">
+      <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-64.png" alt="Zovi, the Zov mascot" width="48" />
+    </picture><br />View the Zovi brand guide
+  </a>
+</p>
+
 # zovutils
 
 [![Parity CI](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml/badge.svg?branch=master)](https://github.com/entropiee12/zovutils/actions/workflows/parity.yml)
