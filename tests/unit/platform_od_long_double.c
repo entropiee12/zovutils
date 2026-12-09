@@ -30,9 +30,21 @@ int main(void) {
     long double value;
 
     zov_od_format_long_double_bytes(unnormal, sizeof unnormal, 0, actual, sizeof actual);
+#if defined(__APPLE__)
     if (strcmp(actual, "nan") != 0) return 1;
+#else
+    memcpy(&value, unnormal, sizeof value);
+    zov_od_long_double_text(value, expected, sizeof expected);
+    if (strcmp(actual, expected) != 0) return 1;
+#endif
     zov_od_format_long_double_bytes(negative_unnormal, sizeof negative_unnormal, 0, actual, sizeof actual);
+#if defined(__APPLE__)
     if (strcmp(actual, "nan") != 0) return 2;
+#else
+    memcpy(&value, negative_unnormal, sizeof value);
+    zov_od_long_double_text(value, expected, sizeof expected);
+    if (strcmp(actual, expected) != 0) return 2;
+#endif
 
     memcpy(&value, infinity, sizeof value);
     zov_od_long_double_text(value, expected, sizeof expected);

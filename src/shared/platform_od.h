@@ -110,7 +110,7 @@ static inline void zov_od_format_long_double_bytes(const unsigned char *bytes, s
     for (size_t i = 0; i < copied; ++i)
         ordered[big_endian ? sizeof(long double) - copied + i : i] =
             bytes[big_endian ? copied - i - 1 : i];
-#if (defined(__i386__) || defined(__x86_64__)) && defined(__BYTE_ORDER__) \
+#if defined(__APPLE__) && (defined(__i386__) || defined(__x86_64__)) && defined(__BYTE_ORDER__) \
     && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ \
     && LDBL_MANT_DIG == 64 && LDBL_MAX_EXP == 16384
     /* An x87 unnormal has a nonzero finite exponent but lacks the explicit
