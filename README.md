@@ -228,4 +228,6 @@ python3 tests/bench/run.py --quick
 
 The human maintainer defines the project's direction and reviews changes with a chatbot or coding agent. Agents implement substantial portions of the utilities, parity tests, documentation, and other repository work under human direction and review. Human review does not establish audited GNU compatibility or production readiness.
 
+[Contributing guide](CONTRIBUTING.md)
+
 [Zovi brand guide](https://zov-lang.pages.dev/about/brand/)
