@@ -8,6 +8,7 @@
 #include <string.h>
 #include <time.h>
 #include <limits.h>
+#include "platform_device.h"
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -175,7 +176,8 @@ static inline int zov_mkfifo(const char *path, uint32_t mode) {
 static inline int zov_mknod_device(const char *path, char type, uint32_t mode, uint32_t maj, uint32_t min) {
 #if defined(__linux__) || defined(__APPLE__)
     mode_t kind = (type == 'b' ? S_IFBLK : S_IFCHR);
-    return mknod(path, kind | ((mode_t)mode & 07777), makedev(maj, min));
+    dev_t device = zov_mknod_device_number(maj, min);
+    return mknod(path, kind | ((mode_t)mode & 07777), device);
 #else
     errno = ENOSYS;
     return -1;
@@ -485,6 +487,15 @@ static inline int zov_linkat(const char *source, const char *destination, int fo
         return errno;
     }
     return 0;
+}
+
+/* Darwin's link(2) follows symlink sources by default; GNU/Linux does not. */
+static inline int zov_link_follows_symlinks_by_default(void) {
+#if defined(__APPLE__)
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 static inline int zov_symlink(const char *target, const char *linkpath) {

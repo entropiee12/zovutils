@@ -6,6 +6,7 @@ use <stdio.h> as c;
 use <unistd.h> as posix;
 use <platform_env.h> as platform_env;
 use <platform_errno.h> as platform_errno;
+use <platform_io.h> as platform_io;
 use <stdlib.h> as libc;
 use <string.h> as strc;
 use <tail_watch.h> as tailwatch;
@@ -15,6 +16,15 @@ use shared::platform as platform;
 
 fn readinput(fp: *c::FILE, buf: *u8, cap: usize, raw: bool) i64 = {
     if (raw) { return stream::readonce(fp, buf, cap); };
+    return stream::readbytes(fp, buf, cap) as i64;
+};
+
+fn followread(fp: *c::FILE, buf: *u8, cap: usize) i64 = {
+    // Darwin name-follow uses the descriptor offset after draining regular files.
+    if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
+        && stream::seekableregularfile(fp)) {
+        return stream::readchunk(fp, buf, cap);
+    };
     return stream::readbytes(fp, buf, cap) as i64;
 };
 
@@ -168,7 +178,10 @@ fn tailfrom(fp: *c::FILE, count: usize, bytes: bool, delim: u8, dest: *c::FILE, 
                     while (remaining > 0usize) {
                         let mut want: usize = remaining;
                         if (want > 65536usize) { want = 65536usize; };
-                        let read_count: i64 = readinput(fp, ((&buf[0usize]) as *u8), want, raw_input);
+                        let mut read_count: i64 = 0i64;
+                        if (platform_io::zov_needs_seekdescriptor_sync() == 0i32) {
+                            read_count = stream::readchunk(fp, ((&buf[0usize]) as *u8), want);
+                        } else { read_count = readinput(fp, ((&buf[0usize]) as *u8), want, raw_input); };
                         if (read_count < 0i64) {
                             if (raw_input && platform_errno::zov_errno_would_block() != 0i32) { break; };
                             return false;
@@ -181,7 +194,10 @@ fn tailfrom(fp: *c::FILE, count: usize, bytes: bool, delim: u8, dest: *c::FILE, 
                     return true;
                 } else {
                     while (true) {
-                        let read_count: i64 = readinput(fp, ((&buf[0usize]) as *u8), 65536usize, raw_input);
+                        let mut read_count: i64 = 0i64;
+                        if (platform_io::zov_needs_seekdescriptor_sync() == 0i32) {
+                            read_count = stream::readchunk(fp, ((&buf[0usize]) as *u8), 65536usize);
+                        } else { read_count = readinput(fp, ((&buf[0usize]) as *u8), 65536usize, raw_input); };
                         if (read_count < 0i64) {
                             if (raw_input && platform_errno::zov_errno_would_block() != 0i32) { break; };
                             return false;
@@ -771,7 +787,12 @@ export fn run(start: usize, argc: usize) i32 = {
         };
         if (follow) {
             if (plus && bytes && stream::regularfile(fp)) {
-                let position: i64 = c::ftell(fp);
+                let mut position: i64 = c::ftell(fp);
+                if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
+                    && stream::seekableregularfile(fp)) {
+                    position = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
+                    if (position < 0i64) { readerror(path); status = 1; };
+                };
                 if (position >= 0i64 && count > 0usize && count <= 9223372036854775807usize
                     && count - 1usize > position as usize) {
                     c::fseek(fp, (count - 1usize) as i64, c::SEEK_SET);
@@ -782,6 +803,7 @@ export fn run(start: usize, argc: usize) i32 = {
         } else if (owned && !stream::closefile(fp)) { stream::errorprefix("tail", path); status = 1; };
     };
     let mut follow_write_failed: bool = false;
+    let mut follow_read_failed: bool = false;
     if (follow) {
         if (follow_fps.len() == 0usize) {
             io::eprintln("tail: no files remaining");
@@ -808,7 +830,7 @@ export fn run(start: usize, argc: usize) i32 = {
         };
         if (!stream::finishoutput("tail")) { status = 1; follow_write_failed = true; };
         let buf: [65536]u8;
-        while (!follow_write_failed) {
+        while (!follow_write_failed && !follow_read_failed) {
             if (notify_fd >= 0i32) {
                 for (let k in 0..follow_paths.len()) {
                     let path: str = follow_paths.get(k);
@@ -835,8 +857,10 @@ export fn run(start: usize, argc: usize) i32 = {
                         io::eprintln(" has appeared;  following new file");
                         let mut output_started: bool = false;
                         while (true) {
-                            let n: usize = stream::readbytes(next, ((&buf[0usize]) as *u8), 65536usize);
-                            if (n == 0usize) { break; };
+                            let read_count: i64 = followread(next, ((&buf[0usize]) as *u8), 65536usize);
+                            if (read_count < 0i64) { readerror(path); follow_read_failed = true; status = 1; break; };
+                            if (read_count == 0i64) { break; };
+                            let n: usize = read_count as usize;
                             if (follow_headers && !output_started) { printfollowheader(path, k, &mut printed, &mut last_header_index); output_started = true; };
                             if (!stream::writebytes(c::stdout, ((&buf[0usize]) as *u8), n)) { follow_write_failed = true; status = 1; break; };
                         };
@@ -848,7 +872,15 @@ export fn run(start: usize, argc: usize) i32 = {
                 };
                 let mut fp: *c::FILE = rawfp!;
                 if (follow_name && path != "-") {
-                    let pos: i64 = c::ftell(fp);
+                    let mut pos: i64 = c::ftell(fp);
+                    if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
+                        && stream::seekableregularfile(fp)) {
+                        pos = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
+                        if (pos < 0i64) {
+                            readerror(path); follow_read_failed = true; status = 1;
+                            pos = 0i64;
+                        };
+                    };
                     let raw: nullable *c::FILE = stream::openread(path);
                     if (raw != null) {
                         let next: *c::FILE = raw!;
@@ -863,15 +895,32 @@ export fn run(start: usize, argc: usize) i32 = {
                                 io::eprint("tail: "); stream::printquoted(c::stderr, path, true);
                                 io::eprintln(" has been replaced;  following new file");
                             };
-                            if (end > begin && c::fseek(next, begin, c::SEEK_SET) == 0) {
+                            let mut positioned: bool = end > begin && c::fseek(next, begin, c::SEEK_SET) == 0;
+                            if (positioned && platform_io::zov_needs_seekdescriptor_sync() == 0i32
+                                && stream::seekableregularfile(next)
+                                && !stream::seekdescriptor(next, begin)) {
+                                readerror(path); follow_read_failed = true; status = 1;
+                                positioned = false;
+                            };
+                            if (positioned) {
                                 if (follow_headers) { printfollowheader(path, k, &mut printed, &mut last_header_index); };
                                 while (true) {
-                                    let n: usize = stream::readbytes(next, ((&buf[0usize]) as *u8), 65536usize);
-                                    if (n == 0usize) { break; };
+                                    let read_count: i64 = followread(next, ((&buf[0usize]) as *u8), 65536usize);
+                                    if (read_count < 0i64) { readerror(path); follow_read_failed = true; status = 1; break; };
+                                    if (read_count == 0i64) { break; };
+                                    let n: usize = read_count as usize;
                                     if (!stream::writebytes(c::stdout, ((&buf[0usize]) as *u8), n)) { follow_write_failed = true; status = 1; break; };
                                 };
                                 if (!follow_write_failed && !stream::finishoutput("tail")) { follow_write_failed = true; status = 1; };
-                            } else { c::fseek(next, end, c::SEEK_SET); };
+                            } else if (!follow_read_failed) {
+                                if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
+                                    && stream::seekableregularfile(next)) {
+                                    if (end < 0i64 || c::fseek(next, end, c::SEEK_SET) != 0
+                                        || !stream::seekdescriptor(next, end)) {
+                                        readerror(path); follow_read_failed = true; status = 1;
+                                    };
+                                } else { c::fseek(next, end, c::SEEK_SET); };
+                            };
                             if (!stream::samefile(next, path)) { stream::closefile(next); }
                             else {
                                 if (follow_owned.get(k)) { stream::closefile(fp); };
@@ -883,17 +932,46 @@ export fn run(start: usize, argc: usize) i32 = {
                     } else if (retry) { }
                     else { };
                 } else {
-                    let position: i64 = c::ftell(fp);
-                    if (position >= 0i64 && c::fseek(fp, 0i64, c::SEEK_END) == 0) {
-                        let end: i64 = c::ftell(fp);
-                        if (end >= 0i64 && end < position) {
-                            io::eprint("tail: "); stream::printquoted(c::stderr, path, false);
-                            io::eprintln(": file truncated");
-                            c::fseek(fp, 0i64, c::SEEK_SET);
-                        } else { c::fseek(fp, position, c::SEEK_SET); };
-                        c::clearerr(fp);
+                    let mut n: usize = 0usize;
+                    if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
+                        && stream::seekableregularfile(fp)) {
+                        let descriptor: i32 = c::fileno(fp);
+                        let position: i64 = posix::lseek(descriptor, 0i64, c::SEEK_CUR);
+                        let end: i64 = posix::lseek(descriptor, 0i64, c::SEEK_END);
+                        if (position >= 0i64 && end >= 0i64) {
+                            let mut read_position: i64 = position;
+                            if (end < position) {
+                                io::eprint("tail: "); stream::printquoted(c::stderr, path, false);
+                                io::eprintln(": file truncated");
+                                read_position = 0i64;
+                            };
+                            if (posix::lseek(descriptor, read_position, c::SEEK_SET) != read_position) {
+                                readerror(path); follow_read_failed = true; status = 1;
+                            } else {
+                                let read_count: i64 = stream::readchunk(fp, ((&buf[0usize]) as *u8), 65536usize);
+                                if (read_count > 0i64) { n = read_count as usize; }
+                                else if (read_count < 0i64) { readerror(path); follow_read_failed = true; status = 1; };
+                            };
+                        } else {
+                            if (position >= 0i64 && end < 0i64) {
+                                posix::lseek(descriptor, position, c::SEEK_SET);
+                            };
+                            readerror(path);
+                            follow_read_failed = true; status = 1;
+                        };
+                    } else {
+                        let position: i64 = c::ftell(fp);
+                        if (position >= 0i64 && c::fseek(fp, 0i64, c::SEEK_END) == 0) {
+                            let end: i64 = c::ftell(fp);
+                            if (end >= 0i64 && end < position) {
+                                io::eprint("tail: "); stream::printquoted(c::stderr, path, false);
+                                io::eprintln(": file truncated");
+                                c::fseek(fp, 0i64, c::SEEK_SET);
+                            } else { c::fseek(fp, position, c::SEEK_SET); };
+                            c::clearerr(fp);
+                        };
+                        n = stream::readbytes(fp, ((&buf[0usize]) as *u8), 65536usize);
                     };
-                    let n: usize = stream::readbytes(fp, ((&buf[0usize]) as *u8), 65536usize);
                     if (n > 0usize) {
                         if (follow_headers) { printfollowheader(path, k, &mut printed, &mut last_header_index); };
                         stream::writebytes(c::stdout, ((&buf[0usize]) as *u8), n);
@@ -902,7 +980,7 @@ export fn run(start: usize, argc: usize) i32 = {
                     else { c::clearerr(fp); };
                 };
             };
-            if (follow_write_failed) { break; };
+            if (follow_write_failed || follow_read_failed) { break; };
             let mut alive: bool = pids.len() == 0usize;
             for (let k in 0..pids.len()) { if (platform::process_alive(pids.get(k))) { alive = true; }; };
             if (!alive) { break; };
