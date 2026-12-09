@@ -8,6 +8,7 @@
 #include <string.h>
 #include <time.h>
 #include <limits.h>
+#include "platform_device.h"
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -175,12 +176,7 @@ static inline int zov_mkfifo(const char *path, uint32_t mode) {
 static inline int zov_mknod_device(const char *path, char type, uint32_t mode, uint32_t maj, uint32_t min) {
 #if defined(__linux__) || defined(__APPLE__)
     mode_t kind = (type == 'b' ? S_IFBLK : S_IFCHR);
-#if defined(__APPLE__) && !defined(makedev)
-    /* The Darwin SDK hides makedev in strict POSIX mode. */
-    dev_t device = (dev_t)((maj << 24) | min);
-#else
-    dev_t device = makedev(maj, min);
-#endif
+    dev_t device = zov_mknod_device_number(maj, min);
     return mknod(path, kind | ((mode_t)mode & 07777), device);
 #else
     errno = ENOSYS;
