@@ -884,16 +884,22 @@ export fn run(start: usize, argc: usize) i32 = {
                     } else if (retry) { }
                     else { };
                 } else {
-                    let mut position: i64 = c::ftell(fp);
+                    let stream_position: i64 = c::ftell(fp);
+                    let mut position: i64 = stream_position;
+                    let mut descriptor_position: i64 = -1i64;
                     // Darwin's stdio reports stale ftell positions after the
                     // descriptor was moved directly by tailfrom(). Use the
                     // descriptor offset there; other platforms keep ftell's
                     // stream position to avoid counting read-ahead bytes.
                     if (platform_io::zov_needs_seekdescriptor_sync() == 0i32) {
-                        position = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
+                        descriptor_position = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
+                        position = descriptor_position;
                     };
                     if (position >= 0i64 && c::fseek(fp, 0i64, c::SEEK_END) == 0) {
                         let end: i64 = c::ftell(fp);
+                        if (libc::getenv("ZOV_TAIL_DEBUG") != null) {
+                            c::fprintf(c::stderr, "tail-debug stream=%lld fd=%lld end=%lld\n", stream_position, descriptor_position, end);
+                        };
                         if (end >= 0i64 && end < position) {
                             io::eprint("tail: "); stream::printquoted(c::stderr, path, false);
                             io::eprintln(": file truncated");
@@ -904,6 +910,9 @@ export fn run(start: usize, argc: usize) i32 = {
                         c::clearerr(fp);
                     };
                     let n: usize = stream::readbytes(fp, ((&buf[0usize]) as *u8), 65536usize);
+                    if (libc::getenv("ZOV_TAIL_DEBUG") != null) {
+                        c::fprintf(c::stderr, "tail-debug read=%zu stream-after=%lld fd-after=%lld\n", n, c::ftell(fp), posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR));
+                    };
                     if (n > 0usize) {
                         if (follow_headers) { printfollowheader(path, k, &mut printed, &mut last_header_index); };
                         stream::writebytes(c::stdout, ((&buf[0usize]) as *u8), n);
