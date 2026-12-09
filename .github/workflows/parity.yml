@@ -35,9 +35,16 @@ jobs:
     steps:
       - name: Check out Zovutils
         uses: actions/checkout@v7.0.1
+      - name: Fetch PR base for diff validation
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git fetch --no-tags --depth=1 origin "$BASE_SHA"
       - name: Check README whitespace and classifier behavior
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: |
-          git diff --check HEAD^1 HEAD
+          git diff --check "$BASE_SHA" "$HEAD_SHA"
           python3 .github/scripts/classify_ci.py --self-test
 
   parity:
