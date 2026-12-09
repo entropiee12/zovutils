@@ -493,6 +493,15 @@ static inline int zov_linkat(const char *source, const char *destination, int fo
     return 0;
 }
 
+/* Darwin's link(2) follows symlink sources by default; GNU/Linux does not. */
+static inline int zov_link_follows_symlinks_by_default(void) {
+#if defined(__APPLE__)
+    return 1;
+#else
+    return 0;
+#endif
+}
+
 static inline int zov_symlink(const char *target, const char *linkpath) {
     if (symlink(target, linkpath) != 0) {
         return errno;

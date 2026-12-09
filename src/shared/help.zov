@@ -4,6 +4,7 @@
 // Do not edit individual help strings by hand; regenerate this file instead.
 
 use std::io;
+use <platform_stat.h> as platform_stat;
 
 fn help_b2sum() void = {
     io::print("Usage: b2sum [OPTION]... [FILE]...\n");
@@ -2053,7 +2054,11 @@ fn help_ln() void = {
     io::print("  simple, never   always make simple backups\n");
     io::print("\n");
     io::print("Using -s ignores -L and -P.  Otherwise, the last option specified controls\n");
-    io::print("behavior when a TARGET is a symbolic link, defaulting to -P.\n");
+    if (platform_stat::zov_link_follows_symlinks_by_default() != 0i32) {
+        io::print("behavior when a TARGET is a symbolic link, defaulting to -L.\n");
+    } else {
+        io::print("behavior when a TARGET is a symbolic link, defaulting to -P.\n");
+    };
     io::print("\n");
     io::print("Report bugs to: <bug-coreutils@gnu.org>.\n");
     io::print("GNU coreutils home page: <https://www.gnu.org/software/coreutils/>\n");
