@@ -779,8 +779,10 @@ export fn run(start: usize, argc: usize) i32 = {
         if (follow) {
             if (plus && bytes && stream::regularfile(fp)) {
                 let mut position: i64 = c::ftell(fp);
-                if (platform_io::zov_needs_seekdescriptor_sync() == 0i32) {
+                if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
+                    && stream::seekableregularfile(fp)) {
                     position = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
+                    if (position < 0i64) { readerror(path); status = 1; };
                 };
                 if (position >= 0i64 && count > 0usize && count <= 9223372036854775807usize
                     && count - 1usize > position as usize) {
@@ -863,6 +865,10 @@ export fn run(start: usize, argc: usize) i32 = {
                     if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
                         && stream::seekableregularfile(fp)) {
                         pos = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
+                        if (pos < 0i64) {
+                            readerror(path); follow_read_failed = true; status = 1;
+                            pos = 0i64;
+                        };
                     };
                     let raw: nullable *c::FILE = stream::openread(path);
                     if (raw != null) {
@@ -918,7 +924,13 @@ export fn run(start: usize, argc: usize) i32 = {
                                 if (read_count > 0i64) { n = read_count as usize; }
                                 else if (read_count < 0i64) { readerror(path); follow_read_failed = true; status = 1; };
                             };
-                        } else { readerror(path); follow_read_failed = true; status = 1; };
+                        } else {
+                            if (position >= 0i64 && end < 0i64) {
+                                posix::lseek(descriptor, position, c::SEEK_SET);
+                            };
+                            readerror(path);
+                            follow_read_failed = true; status = 1;
+                        };
                     } else {
                         let position: i64 = c::ftell(fp);
                         if (position >= 0i64 && c::fseek(fp, 0i64, c::SEEK_END) == 0) {
