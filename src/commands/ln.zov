@@ -184,7 +184,7 @@ fn create_one(source: str, destination: str, symbolic: bool, logical: bool, forc
 
 export fn run(start: usize, argc: usize) i32 = {
     let mut symbolic: bool = false;
-    let mut logical: bool = false;
+    let mut logical: bool = platform_stat::zov_link_follows_symlinks_by_default() != 0i32;
     let mut no_dereference: bool = false;
     let mut force: bool = false;
     let mut interactive: bool = false;

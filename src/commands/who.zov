@@ -273,9 +273,9 @@ export fn run(start: usize, argc: usize) i32 = {
                 if (!idle_info) {
                     c::printf("%-8s %c %-12s %s\n", (&mut user[0usize]) as *i8, mesg as i32, (&mut line[0usize]) as *i8, (&mut b[0usize]) as *i8);
                 } else if (!message_info) {
-                    c::printf("%-8s %-12s %s  %-6s          %d\n", (&mut user[0usize]) as *i8, (&mut line[0usize]) as *i8, (&mut b[0usize]) as *i8, (&mut idle[0usize]) as *i8, pid);
+                    c::printf("%-8s %-12s %s  %-6s%10d\n", (&mut user[0usize]) as *i8, (&mut line[0usize]) as *i8, (&mut b[0usize]) as *i8, (&mut idle[0usize]) as *i8, pid);
                 } else {
-                    c::printf("%-8s %c %-12s %s  %-6s          %d\n", (&mut user[0usize]) as *i8, mesg as i32, (&mut line[0usize]) as *i8, (&mut b[0usize]) as *i8, (&mut idle[0usize]) as *i8, pid);
+                    c::printf("%-8s %c %-12s %s  %-6s%10d\n", (&mut user[0usize]) as *i8, mesg as i32, (&mut line[0usize]) as *i8, (&mut b[0usize]) as *i8, (&mut idle[0usize]) as *i8, pid);
                 };
             } else {
                 c::printf("%-8s %-12s %s\n", (&mut user[0usize]) as *i8, (&mut line[0usize]) as *i8, (&mut b[0usize]) as *i8);
