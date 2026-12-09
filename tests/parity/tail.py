@@ -505,7 +505,9 @@ def run(s: Suite) -> None:
                 command,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
-                env=s.env,
+                env={**s.env, "ZOV_TAIL_DEBUG": "1"}
+                if sys.platform == "darwin" and option == "-lf" and command[0] == str(s.zovutils)
+                else s.env,
             )
             _, stdout, stderr, status = _finish_process(proc, FOLLOW_START_TIMEOUT)
             outcomes.append((stdout, stderr, status))

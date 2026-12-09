@@ -896,6 +896,9 @@ export fn run(start: usize, argc: usize) i32 = {
                     // is exactly at EOF, which identifies that stale offset.
                     if (position >= 0i64 && c::fseek(fp, 0i64, c::SEEK_END) == 0) {
                         let end: i64 = c::ftell(fp);
+                        if (libc::getenv("ZOV_TAIL_DEBUG") != null) {
+                            c::fprintf(c::stderr, "tail-debug stream=%ld fd=%ld end=%ld\n", stream_position, descriptor_position, end);
+                        };
                         if (end >= 0i64 && platform_io::zov_needs_seekdescriptor_sync() == 0i32
                             && position > end && descriptor_position == end) {
                             position = descriptor_position;
@@ -910,6 +913,9 @@ export fn run(start: usize, argc: usize) i32 = {
                         c::clearerr(fp);
                     };
                     let n: usize = stream::readbytes(fp, ((&buf[0usize]) as *u8), 65536usize);
+                    if (libc::getenv("ZOV_TAIL_DEBUG") != null) {
+                        c::fprintf(c::stderr, "tail-debug read=%zu stream-after=%ld fd-after=%ld\n", n, c::ftell(fp), posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR));
+                    };
                     if (n > 0usize) {
                         if (follow_headers) { printfollowheader(path, k, &mut printed, &mut last_header_index); };
                         stream::writebytes(c::stdout, ((&buf[0usize]) as *u8), n);
