@@ -19,6 +19,15 @@ fn readinput(fp: *c::FILE, buf: *u8, cap: usize, raw: bool) i64 = {
     return stream::readbytes(fp, buf, cap) as i64;
 };
 
+fn followread(fp: *c::FILE, buf: *u8, cap: usize) i64 = {
+    // Darwin name-follow uses the descriptor offset after draining regular files.
+    if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
+        && stream::seekableregularfile(fp)) {
+        return stream::readchunk(fp, buf, cap);
+    };
+    return stream::readbytes(fp, buf, cap) as i64;
+};
+
 fn spool(fp: *c::FILE, tmp: *c::FILE, raw_input: bool) bool = {
     let buf: [65536]u8;
     while (true) {
@@ -848,8 +857,10 @@ export fn run(start: usize, argc: usize) i32 = {
                         io::eprintln(" has appeared;  following new file");
                         let mut output_started: bool = false;
                         while (true) {
-                            let n: usize = stream::readbytes(next, ((&buf[0usize]) as *u8), 65536usize);
-                            if (n == 0usize) { break; };
+                            let read_count: i64 = followread(next, ((&buf[0usize]) as *u8), 65536usize);
+                            if (read_count < 0i64) { readerror(path); follow_read_failed = true; status = 1; break; };
+                            if (read_count == 0i64) { break; };
+                            let n: usize = read_count as usize;
                             if (follow_headers && !output_started) { printfollowheader(path, k, &mut printed, &mut last_header_index); output_started = true; };
                             if (!stream::writebytes(c::stdout, ((&buf[0usize]) as *u8), n)) { follow_write_failed = true; status = 1; break; };
                         };
@@ -884,15 +895,24 @@ export fn run(start: usize, argc: usize) i32 = {
                                 io::eprint("tail: "); stream::printquoted(c::stderr, path, true);
                                 io::eprintln(" has been replaced;  following new file");
                             };
-                            if (end > begin && c::fseek(next, begin, c::SEEK_SET) == 0) {
+                            let mut positioned: bool = end > begin && c::fseek(next, begin, c::SEEK_SET) == 0;
+                            if (positioned && platform_io::zov_needs_seekdescriptor_sync() == 0i32
+                                && stream::seekableregularfile(next)
+                                && !stream::seekdescriptor(next, begin)) {
+                                readerror(path); follow_read_failed = true; status = 1;
+                                positioned = false;
+                            };
+                            if (positioned) {
                                 if (follow_headers) { printfollowheader(path, k, &mut printed, &mut last_header_index); };
                                 while (true) {
-                                    let n: usize = stream::readbytes(next, ((&buf[0usize]) as *u8), 65536usize);
-                                    if (n == 0usize) { break; };
+                                    let read_count: i64 = followread(next, ((&buf[0usize]) as *u8), 65536usize);
+                                    if (read_count < 0i64) { readerror(path); follow_read_failed = true; status = 1; break; };
+                                    if (read_count == 0i64) { break; };
+                                    let n: usize = read_count as usize;
                                     if (!stream::writebytes(c::stdout, ((&buf[0usize]) as *u8), n)) { follow_write_failed = true; status = 1; break; };
                                 };
                                 if (!follow_write_failed && !stream::finishoutput("tail")) { follow_write_failed = true; status = 1; };
-                            } else { c::fseek(next, end, c::SEEK_SET); };
+                            } else if (!follow_read_failed) { c::fseek(next, end, c::SEEK_SET); };
                             if (!stream::samefile(next, path)) { stream::closefile(next); }
                             else {
                                 if (follow_owned.get(k)) { stream::closefile(fp); };
