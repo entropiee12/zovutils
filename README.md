@@ -1,10 +1,8 @@
 <p align="center">
-  <a href="https://zov-lang.pages.dev/about/brand/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-64.png">
-      <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-64.png" alt="Zovi, the Zov mascot" width="48" />
-    </picture><br />View the Zovi brand guide
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-64.png">
+    <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-64.png" alt="Zovi, the Zov mascot" width="48" />
+  </picture>
 </p>
 
 # zovutils
@@ -227,3 +225,5 @@ python3 tests/bench/run.py --quick
 ## AI usage and authorship
 
 The human maintainer defines the project's direction and reviews changes with a chatbot or coding agent. Agents implement substantial portions of the utilities, parity tests, documentation, and other repository work under human direction and review. Human review does not establish audited GNU compatibility or production readiness.
+
+[Zovi brand guide](https://zov-lang.pages.dev/about/brand/)
