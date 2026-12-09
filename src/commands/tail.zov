@@ -883,14 +883,19 @@ export fn run(start: usize, argc: usize) i32 = {
                     } else if (retry) { }
                     else { };
                 } else {
-                    let position: i64 = c::ftell(fp);
+                    // Darwin's stdio reports stale ftell positions after the
+                    // descriptor was moved directly by tailfrom(). Use the
+                    // descriptor offset, which tracks the bytes actually read.
+                    let position: i64 = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
                     if (position >= 0i64 && c::fseek(fp, 0i64, c::SEEK_END) == 0) {
                         let end: i64 = c::ftell(fp);
                         if (end >= 0i64 && end < position) {
                             io::eprint("tail: "); stream::printquoted(c::stderr, path, false);
                             io::eprintln(": file truncated");
                             c::fseek(fp, 0i64, c::SEEK_SET);
-                        } else { c::fseek(fp, position, c::SEEK_SET); };
+                        } else {
+                            if (c::fseek(fp, position, c::SEEK_SET) == 0) { stream::seekdescriptor(fp, position); };
+                        };
                         c::clearerr(fp);
                     };
                     let n: usize = stream::readbytes(fp, ((&buf[0usize]) as *u8), 65536usize);
