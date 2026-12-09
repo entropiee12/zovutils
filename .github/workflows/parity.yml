@@ -2,6 +2,7 @@ name: GNU Coreutils parity
 
 on:
   push:
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
@@ -9,8 +10,47 @@ permissions:
   contents: read
 
 jobs:
+  classify:
+    name: Classify PR changes
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.paths.outputs.mode }}
+      trusted: ${{ steps.paths.outputs.trusted }}
+    steps:
+      - name: Check out Zovutils
+        uses: actions/checkout@v7.0.1
+      - name: Classify changed paths
+        id: paths
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python3 .github/scripts/classify_ci.py
+
+  documentation:
+    name: Documentation checks
+    needs: classify
+    if: needs.classify.outputs.mode == 'docs'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out Zovutils
+        uses: actions/checkout@v7.0.1
+      - name: Fetch PR base for diff validation
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git fetch --no-tags --depth=1 origin "$BASE_SHA"
+      - name: Check README whitespace and classifier behavior
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          git diff --check "$BASE_SHA" "$HEAD_SHA"
+          python3 .github/scripts/classify_ci.py --self-test
+
   parity:
     name: ${{ matrix.platform }} / ${{ matrix.arch }}
+    needs: classify
+    if: needs.classify.outputs.mode != 'docs'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -100,6 +140,8 @@ jobs:
 
   privileged-linux:
     name: Linux privileged filesystem parity
+    needs: classify
+    if: needs.classify.outputs.mode != 'docs'
     runs-on: ubuntu-24.04
     steps:
       - name: Install GNU oracle dependencies
@@ -158,3 +200,37 @@ jobs:
             python3 tests/parity/privileged_linux.py \
             --zovutils "$GITHUB_WORKSPACE/target/zovutils" \
             --gnu-dir "$GNU_COREUTILS_DIR"
+
+  required-gate:
+    name: Required CI gate
+    if: always()
+    needs: [classify, documentation, parity, privileged-linux]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Validate classification and required results
+        env:
+          CLASSIFIER_RESULT: ${{ needs.classify.result }}
+          MODE: ${{ needs.classify.outputs.mode }}
+          TRUSTED: ${{ needs.classify.outputs.trusted }}
+          DOCS_RESULT: ${{ needs.documentation.result }}
+          PARITY_RESULT: ${{ needs.parity.result }}
+          PRIVILEGED_RESULT: ${{ needs.privileged-linux.result }}
+        run: |
+          set -eu
+          [ "$CLASSIFIER_RESULT" = success ]
+          [ "$TRUSTED" = true ]
+          case "$MODE" in
+            docs)
+              [ "$DOCS_RESULT" = success ]
+              [ "$PARITY_RESULT" = skipped ]
+              [ "$PRIVILEGED_RESULT" = skipped ]
+              ;;
+            full)
+              [ "$PARITY_RESULT" = success ]
+              [ "$PRIVILEGED_RESULT" = success ]
+              ;;
+            *)
+              echo "Unknown CI classification: $MODE" >&2
+              exit 1
+              ;;
+          esac
