@@ -110,6 +110,25 @@ static inline void zov_od_format_long_double_bytes(const unsigned char *bytes, s
     for (size_t i = 0; i < copied; ++i)
         ordered[big_endian ? sizeof(long double) - copied + i : i] =
             bytes[big_endian ? copied - i - 1 : i];
+#if (defined(__i386__) || defined(__x86_64__)) && defined(__BYTE_ORDER__) \
+    && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ \
+    && LDBL_MANT_DIG == 64 && LDBL_MAX_EXP == 16384
+    /* An x87 unnormal has a nonzero finite exponent but lacks the explicit
+       integer bit. GNU od's long-double conversion treats that encoding as
+       NaN; some Darwin libc formatters instead print a tiny finite value. */
+    if (sizeof(long double) == 16 && copied == sizeof(long double)) {
+        uint64_t significand;
+        uint16_t sign_exponent;
+        memcpy(&significand, ordered, sizeof(significand));
+        memcpy(&sign_exponent, ordered + sizeof(significand), sizeof(sign_exponent));
+        unsigned exponent = sign_exponent & 0x7fff;
+        if (exponent != 0 && exponent != 0x7fff &&
+            (significand & UINT64_C(0x8000000000000000)) == 0) {
+            snprintf(out, cap, "nan");
+            return;
+        }
+    }
+#endif
     long double f = 0;
     memcpy(&f, ordered, sizeof(f));
     zov_od_long_double_text(f, out, cap);
