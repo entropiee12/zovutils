@@ -31,7 +31,7 @@ fn od_field_width(type_kind: u8, type_size: usize) usize = {
     if (type_kind == 102u8) { // 'f'
         if (type_size == 2usize || type_size == 4usize) { return 15usize; };
         if (type_size == 8usize) { return 24usize; };
-        return 29usize; // long double on x86_64
+        return platform_od::zov_od_long_double_width();
     };
     if (type_kind == 100u8) { // 'd'
         if (type_size == 1usize) { return 4usize; };
@@ -386,7 +386,7 @@ fn parse_od_types(spec: str, types: &mut vec::Vec[OdType]) bool = {
         else if (kind == 102u8 && p < n && spec.data[p] == 72u8) { size = 2usize; p += 1usize; }
         else if (kind == 102u8 && p < n && spec.data[p] == 70u8) { size = 4usize; p += 1usize; }
         else if (kind == 102u8 && p < n && spec.data[p] == 68u8) { size = 8usize; p += 1usize; }
-        else if (kind == 102u8 && p < n && spec.data[p] == 76u8) { size = 16usize; p += 1usize; }
+        else if (kind == 102u8 && p < n && spec.data[p] == 76u8) { size = platform_od::zov_od_long_double_size(); p += 1usize; }
         else if (p < n && spec.data[p] >= 48u8 && spec.data[p] <= 57u8) {
             size = 0usize;
             let max_usize: usize = 18446744073709551615usize;
@@ -405,7 +405,7 @@ fn parse_od_types(spec: str, types: &mut vec::Vec[OdType]) bool = {
         if (integral) {
             supported = size == 1usize || size == 2usize || size == 4usize || size == 8usize;
         } else {
-            supported = size == 2usize || size == 4usize || size == 8usize || size == 16usize;
+            supported = size == 2usize || size == 4usize || size == 8usize || size == platform_od::zov_od_long_double_size();
         };
 
         if (!supported) {

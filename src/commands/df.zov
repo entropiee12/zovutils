@@ -133,14 +133,14 @@ fn df_one(
         platform_filesystem::zov_df_human(used_bytes, base, (&mut hu[0usize]) as *i8, 32usize);
         platform_filesystem::zov_df_human(avail_bytes, base, (&mut ha[0usize]) as *i8, 32usize);
         if (print_type) {
-            c::printf("%-14s %-5s %4s %5s %5s %3llu%% %s\n", (&mut fs_buf[0usize]) as *i8, (&mut type_buf[0usize]) as *i8, (&mut hs[0usize]) as *i8, (&mut hu[0usize]) as *i8, (&mut ha[0usize]) as *i8, pct, (&mut mount_buf[0usize]) as *i8);
+            c::printf("%-*s %-5s %4s %5s %5s %3llu%% %s\n", source_width, (&mut fs_buf[0usize]) as *i8, (&mut type_buf[0usize]) as *i8, (&mut hs[0usize]) as *i8, (&mut hu[0usize]) as *i8, (&mut ha[0usize]) as *i8, pct, (&mut mount_buf[0usize]) as *i8);
         } else {
-            c::printf("%-15s %4s %5s %5s %3llu%% %s\n", (&mut fs_buf[0usize]) as *i8, (&mut hs[0usize]) as *i8, (&mut hu[0usize]) as *i8, (&mut ha[0usize]) as *i8, pct, (&mut mount_buf[0usize]) as *i8);
+            c::printf("%-*s %4s %5s %5s %3llu%% %s\n", source_width, (&mut fs_buf[0usize]) as *i8, (&mut hs[0usize]) as *i8, (&mut hu[0usize]) as *i8, (&mut ha[0usize]) as *i8, pct, (&mut mount_buf[0usize]) as *i8);
         };
     } else if (print_type) {
         c::printf("%-*s %-*s %*llu %*llu %*llu %3llu%% %s\n", source_width, (&mut fs_buf[0usize]) as *i8, type_width, (&mut type_buf[0usize]) as *i8, blocks_width, blocks, block_used_width, used, block_free_width, avail, pct, (&mut mount_buf[0usize]) as *i8);
     } else {
-        c::printf("%-14s %11llu %6llu %9llu %7llu%% %s\n", (&mut fs_buf[0usize]) as *i8, blocks, used, avail, pct, (&mut mount_buf[0usize]) as *i8);
+        c::printf("%-*s %11llu %6llu %9llu %7llu%% %s\n", source_width, (&mut fs_buf[0usize]) as *i8, blocks, used, avail, pct, (&mut mount_buf[0usize]) as *i8);
     };
 
     return 0;
@@ -219,7 +219,7 @@ export fn run(start: usize, argc: usize) i32 = {
             used_width = width;
         };
 
-        if (print_type && !human) {
+        {
             let mut mount_buf: [4096]u8;
             platform_filesystem::zov_df_mount(p.data as *i8, (&mut mount_buf[0usize]) as *i8, 4096usize);
             let mut fs_buf: [256]u8;
@@ -230,7 +230,9 @@ export fn run(start: usize, argc: usize) i32 = {
             let b_len: i32 = strc::strlen((&type_buf[0usize]) as *i8) as i32;
             if (a_len > source_width) { source_width = a_len; };
             if (b_len > type_width) { type_width = b_len; };
+        };
 
+        if (print_type && !human) {
             let mut tv: ZovStatvfs = ZovStatvfs {
                 f_bsize = 0u64,
                 f_frsize = 0u64,
@@ -255,15 +257,6 @@ export fn run(start: usize, argc: usize) i32 = {
         };
 
         if (inodes) {
-            let mut mount_buf: [4096]u8;
-            platform_filesystem::zov_df_mount(p.data as *i8, (&mut mount_buf[0usize]) as *i8, 4096usize);
-            let mut fs_buf: [256]u8;
-            let mut type_buf: [64]u8;
-            type_buf[0usize] = 0u8;
-            platform_filesystem::zov_df_source_type((&mut mount_buf[0usize]) as *i8, (&mut fs_buf[0usize]) as *i8, 256usize, (&mut type_buf[0usize]) as *i8, 64usize);
-            let a_len: i32 = strc::strlen((&fs_buf[0usize]) as *i8) as i32;
-            if (a_len > source_width) { source_width = a_len; };
-
             let mut v: ZovStatvfs = ZovStatvfs {
                 f_bsize = 0u64,
                 f_frsize = 0u64,
@@ -290,14 +283,16 @@ export fn run(start: usize, argc: usize) i32 = {
         };
     };
 
+    if (human && !inodes && !print_type) { source_width += 1i32; };
+
     if (inodes) {
         c::printf("%-*s %*s %*s %*s %4s%% %s\n", source_width, "Filesystem", inode_total_width, "Inodes", inode_used_width, "IUsed", inode_free_width, "IFree", "IUse", "Mounted on");
     } else if (human) {
-        c::puts("Filesystem      Size  Used Avail Use% Mounted on");
+        c::printf("%-*s Size  Used Avail Use%% Mounted on\n", source_width, "Filesystem");
     } else if (print_type) {
         c::printf("%-*s %-*s %*s %*s %*s %3s Mounted on\n", source_width, "Filesystem", type_width, "Type", blocks_width, "1K-blocks", block_used_width, "Used", block_free_width, "Available", "Use%");
     } else {
-        c::printf("Filesystem     1024-blocks");
+        c::printf("%-*s 1024-blocks", source_width, "Filesystem");
         let limit: i32 = used_width - 3i32;
         for (let _s in 0i32..limit) {
             c::putchar(32i32);
