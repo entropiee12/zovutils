@@ -7,21 +7,35 @@ import os
 import subprocess
 import sys
 from collections.abc import Sequence
+from unittest.mock import patch
 
 
 DOC_PATHS = ("README.md", "docs/")
 
 
 def changed_paths(raw: bytes) -> list[str]:
+    if not raw:
+        return []
     fields = raw.split(b"\0")
+    if fields[-1] != b"":
+        raise ValueError("unterminated NUL-delimited Git diff")
     paths: list[str] = []
     index = 0
-    while index < len(fields) and fields[index]:
-        status = fields[index].decode("ascii")
+    end = len(fields) - 1
+    while index < end:
+        token = fields[index].decode("ascii")
         index += 1
-        count = 2 if status.startswith(("R", "C")) else 1
+        if token in {"A", "D", "M", "T", "U", "X", "B"}:
+            count = 1
+        elif len(token) in (2, 3, 4) and token[0] in "RC" and token[1:].isdigit():
+            score = int(token[1:])
+            if score > 100:
+                raise ValueError(f"invalid rename/copy score: {token}")
+            count = 2
+        else:
+            raise ValueError(f"unknown or malformed Git status: {token!r}")
         for _ in range(count):
-            if index >= len(fields) or not fields[index]:
+            if index >= end or not fields[index]:
                 raise ValueError("incomplete NUL-delimited Git diff")
             paths.append(fields[index].decode("utf-8", "surrogateescape"))
             index += 1
@@ -63,15 +77,33 @@ def classify(base: str, head: str, event: str) -> tuple[str, bool]:
 def self_test() -> None:
     assert changed_paths(b"M\0README.md\0D\0docs/old.md\0") == ["README.md", "docs/old.md"]
     assert changed_paths(b"R100\0docs/old.md\0src/new.zov\0") == ["docs/old.md", "src/new.zov"]
+    assert changed_paths(b"C075\0docs/source.md\0docs/copy.md\0") == ["docs/source.md", "docs/copy.md"]
+    assert changed_paths(b"D\0README.md\0") == ["README.md"]
     assert is_docs_only(["README.md", "docs/guide.md"])
     assert not is_docs_only(["README.md", "src/main.zov"])
     assert not is_docs_only([".github/workflows/parity.yml"])
-    try:
-        changed_paths(b"R100\0docs/old.md\0")
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("incomplete rename record was accepted")
+    malformed = (
+        b"R100\0docs/old.md\0",  # missing second path
+        b"M\0README.md\0\0garbage\0",  # empty record before trailing data
+        b"Z\0README.md\0",  # unsupported status
+        b"R101\0old\0new\0",  # out-of-range score
+        b"Rxx\0old\0new\0",  # nonnumeric score
+        b"C101\0source\0copy\0",  # malformed copy score
+        b"C100\0source\0",  # incomplete copy record
+        b"M\0README.md",  # missing final NUL terminator
+    )
+    for data in malformed:
+        try:
+            changed_paths(data)
+        except (ValueError, UnicodeError):
+            pass
+        else:
+            raise AssertionError(f"malformed name-status data was accepted: {data!r}")
+
+    for data in malformed:
+        completed = subprocess.CompletedProcess([], 0, stdout=data)
+        with patch("subprocess.run", side_effect=[subprocess.CompletedProcess([], 0), completed]):
+            assert classify("a" * 40, "b" * 40, "pull_request") == ("full", False)
 
 
 def main() -> int:
