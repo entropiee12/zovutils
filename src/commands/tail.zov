@@ -6,6 +6,7 @@ use <stdio.h> as c;
 use <unistd.h> as posix;
 use <platform_env.h> as platform_env;
 use <platform_errno.h> as platform_errno;
+use <platform_io.h> as platform_io;
 use <stdlib.h> as libc;
 use <string.h> as strc;
 use <tail_watch.h> as tailwatch;
@@ -883,10 +884,14 @@ export fn run(start: usize, argc: usize) i32 = {
                     } else if (retry) { }
                     else { };
                 } else {
+                    let mut position: i64 = c::ftell(fp);
                     // Darwin's stdio reports stale ftell positions after the
                     // descriptor was moved directly by tailfrom(). Use the
-                    // descriptor offset, which tracks the bytes actually read.
-                    let position: i64 = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
+                    // descriptor offset there; other platforms keep ftell's
+                    // stream position to avoid counting read-ahead bytes.
+                    if (platform_io::zov_needs_seekdescriptor_sync() == 0i32) {
+                        position = posix::lseek(c::fileno(fp), 0i64, c::SEEK_CUR);
+                    };
                     if (position >= 0i64 && c::fseek(fp, 0i64, c::SEEK_END) == 0) {
                         let end: i64 = c::ftell(fp);
                         if (end >= 0i64 && end < position) {
@@ -894,7 +899,10 @@ export fn run(start: usize, argc: usize) i32 = {
                             io::eprintln(": file truncated");
                             c::fseek(fp, 0i64, c::SEEK_SET);
                         } else {
-                            if (c::fseek(fp, position, c::SEEK_SET) == 0) { stream::seekdescriptor(fp, position); };
+                            if (c::fseek(fp, position, c::SEEK_SET) == 0
+                                && platform_io::zov_needs_seekdescriptor_sync() == 0i32) {
+                                stream::seekdescriptor(fp, position);
+                            };
                         };
                         c::clearerr(fp);
                     };
