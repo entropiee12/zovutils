@@ -899,10 +899,7 @@ export fn run(start: usize, argc: usize) i32 = {
                             io::eprintln(": file truncated");
                             c::fseek(fp, 0i64, c::SEEK_SET);
                         } else {
-                            if (c::fseek(fp, position, c::SEEK_SET) == 0
-                                && platform_io::zov_needs_seekdescriptor_sync() == 0i32) {
-                                stream::seekdescriptor(fp, position);
-                            };
+                            c::fseek(fp, position, c::SEEK_SET);
                         };
                         c::clearerr(fp);
                     };
