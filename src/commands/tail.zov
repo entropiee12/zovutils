@@ -912,7 +912,15 @@ export fn run(start: usize, argc: usize) i32 = {
                                     if (!stream::writebytes(c::stdout, ((&buf[0usize]) as *u8), n)) { follow_write_failed = true; status = 1; break; };
                                 };
                                 if (!follow_write_failed && !stream::finishoutput("tail")) { follow_write_failed = true; status = 1; };
-                            } else if (!follow_read_failed) { c::fseek(next, end, c::SEEK_SET); };
+                            } else if (!follow_read_failed) {
+                                if (platform_io::zov_needs_seekdescriptor_sync() == 0i32
+                                    && stream::seekableregularfile(next)) {
+                                    if (end < 0i64 || c::fseek(next, end, c::SEEK_SET) != 0
+                                        || !stream::seekdescriptor(next, end)) {
+                                        readerror(path); follow_read_failed = true; status = 1;
+                                    };
+                                } else { c::fseek(next, end, c::SEEK_SET); };
+                            };
                             if (!stream::samefile(next, path)) { stream::closefile(next); }
                             else {
                                 if (follow_owned.get(k)) { stream::closefile(fp); };
