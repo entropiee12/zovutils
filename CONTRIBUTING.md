@@ -8,6 +8,11 @@ Run `make unit`. For command behavior changes, run the applicable parity checks 
 
 With this repository cloned beside `zov`, run `cd ../zov && python3 ./pr_ready.py` from this repository’s root before opening or updating a pull request. Use this repository’s pinned compiler for its own checks. If the pin predates `pr_ready.py`, run the script from the current compiler checkout and record both revisions.
 
+## Optional Codex support
+
+Codex agent roles and skills are optional and do not replace this repository's normal build or review process. See the [ZOV Codex setup guide](https://github.com/entropiee12/zov/blob/master/docs/codex/README.md)
+for setup and usage.
+
 ## Pull request standard
 
 - Use a title that states the change and explain why it is needed. Link the relevant Linear or GitHub issue when one exists.

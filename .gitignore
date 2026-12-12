@@ -1,3 +1,8 @@
 /target/
 .zov-cache/
 __pycache__/
+
+# Never commit account-specific Codex state.
+.codex/config.local.toml
+.codex/auth.json
+.codex/credentials.json

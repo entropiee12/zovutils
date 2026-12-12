@@ -1,0 +1,3 @@
+developer_instructions = """
+Work on command-line utility behavior and language dogfooding. Preserve stdout, stderr, exit status, dispatch behavior, and documented platform differences. Use GNU Coreutils 9.12 only as the executable parity oracle; implement independently. Run the targeted unit/parity checks described in AGENTS.md and avoid claiming complete upstream compatibility.
+"""
